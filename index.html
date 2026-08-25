@@ -3,209 +3,5722 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Control Escolar ISB</title>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}button,input,select{font:inherit}.hidden{display:none!important}
-#login{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1d4ed8);display:flex;align-items:center;justify-content:center;z-index:9999}.login-box{width:380px;background:#fff;padding:32px;border-radius:18px;text-align:center;box-shadow:0 20px 50px #0004}.login-box h1{color:#1d4ed8}.login-box input{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px}.btn{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;background:#1d4ed8;color:#fff;font-weight:bold}.btn.secondary{background:#64748b}.btn.green{background:#15803d}.btn.red{background:#b91c1c}.btn.yellow{background:#ca8a04}.btn.light{background:#e2e8f0;color:#1e293b}
-#app{display:none}header{height:70px;background:#0f172a;color:#fff;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.container{display:flex;min-height:calc(100vh - 70px)}aside{width:230px;background:#fff;border-right:1px solid #e2e8f0;padding:15px}aside button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:12px;margin-bottom:6px;border-radius:8px;cursor:pointer}aside button:hover{background:#e2e8f0}aside button.active{background:#1d4ed8;color:#fff}main{flex:1;padding:24px;overflow:auto}.section{display:none}.section.active{display:block}.title{margin-bottom:20px}.title h1{margin:0 0 5px}.title p{color:#64748b}
-.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}.card,.panel,.scanner{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px}.card h3{margin:0 0 8px;color:#64748b;font-size:13px}.card strong{font-size:28px}.group-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.group-buttons button{padding:10px 17px;border:0;border-radius:8px;background:#e2e8f0;cursor:pointer;font-weight:bold}.group-buttons button.active{background:#1d4ed8;color:#fff}.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.group-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}.group-card h2{margin:0 0 10px;color:#1d4ed8}.table-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}th{background:#f8fafc;white-space:nowrap}.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}.normal{background:#dcfce7;color:#166534}.yellow{background:#fef3c7;color:#92400e}.red{background:#fee2e2;color:#991b1b}.blue{background:#dbeafe;color:#1e40af}.gray{background:#e2e8f0;color:#475569}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.filters input,.filters select,.form-grid input,.form-grid select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}.scanner{max-width:850px;margin:20px auto;text-align:center}.reader-buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}.reader-buttons button{padding:10px 15px;border:0;border-radius:8px;background:#e2e8f0;cursor:pointer}.reader-buttons button.active{background:#1d4ed8;color:#fff}#barcodeInput{width:100%;padding:20px;border:3px dashed #94a3b8;border-radius:12px;font-size:26px;text-align:center}.message{display:none;margin-top:18px;padding:20px;border-radius:12px}.message.success{background:#dcfce7;color:#166534}.message.warning{background:#fef3c7;color:#92400e}.message.error{background:#fee2e2;color:#991b1b}.message.info{background:#dbeafe;color:#1e40af}.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.note{background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:8px;color:#1e40af;margin-bottom:15px}.danger-note{background:#fff7ed;border:1px solid #fed7aa;padding:12px;border-radius:8px;color:#9a3412;margin-bottom:15px}.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:5000}.modal-box{background:#fff;border-radius:14px;padding:22px;max-width:900px;width:94%;max-height:85vh;overflow:auto}.modal.show{display:flex}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.right{text-align:right}.small{font-size:12px;color:#64748b}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.groups{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.container{display:block}aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}aside button{margin:0}.cards,.groups,.form-grid{grid-template-columns:1fr}main{padding:12px}header{padding:0 12px}}
 
-#cameraBox{display:none;margin-top:15px;padding:12px;border:1px solid #bfdbfe;border-radius:12px;background:#eff6ff}
-#cameraReader{width:100%;max-width:520px;margin:auto;overflow:hidden;border-radius:10px}
-.camera-note{font-size:13px;color:#475569;margin:10px 0 0}
+<title>Control Escolar ISB</title>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f1f5f9;
+    color:#1e293b
+}
+
+button,input,select{
+    font:inherit
+}
+
+.hidden{
+    display:none!important
+}
+
+#login{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0f172a,#1d4ed8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999
+}
+
+.login-box{
+    width:380px;
+    background:#fff;
+    padding:32px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 20px 50px #0004
+}
+
+.login-box h1{
+    color:#1d4ed8
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    border:1px solid #cbd5e1;
+    border-radius:8px
+}
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    cursor:pointer;
+    background:#1d4ed8;
+    color:#fff;
+    font-weight:bold
+}
+
+.btn.secondary{
+    background:#64748b
+}
+
+.btn.green{
+    background:#15803d
+}
+
+.btn.red{
+    background:#b91c1c
+}
+
+.btn.yellow{
+    background:#ca8a04
+}
+
+.btn.light{
+    background:#e2e8f0;
+    color:#1e293b
+}
+
+#app{
+    display:none
+}
+
+header{
+    height:70px;
+    background:#0f172a;
+    color:#fff;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between
+}
+
+.container{
+    display:flex;
+    min-height:calc(100vh - 70px)
+}
+
+aside{
+    width:230px;
+    background:#fff;
+    border-right:1px solid #e2e8f0;
+    padding:15px
+}
+
+aside button{
+    display:block;
+    width:100%;
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:12px;
+    margin-bottom:6px;
+    border-radius:8px;
+    cursor:pointer
+}
+
+aside button:hover{
+    background:#e2e8f0
+}
+
+aside .materia-menu{
+    font-size:13px;
+    padding:9px 10px;
+    margin-bottom:3px;
+}
+.student-toolbar{display:flex;gap:10px;align-items:center;margin:15px 0}
+.student-toolbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+.list-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+.list-summary-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px}
+.list-summary-card span{display:block;font-size:12px;color:#64748b;margin-bottom:5px}
+.list-summary-card b{font-size:22px}
+#studentsTable td,#studentsTable th{white-space:nowrap}
+#studentsTable td:nth-child(2){white-space:normal;min-width:220px}
+.today-badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;font-weight:bold;font-size:12px}
+@media(max-width:800px){
+    .student-toolbar{flex-direction:column;align-items:stretch}
+    .list-summary{grid-template-columns:repeat(2,1fr)}
+}
+
+aside button.active{
+    background:#1d4ed8;
+    color:#fff
+}
+
+main{
+    flex:1;
+    padding:24px;
+    overflow:auto
+}
+
+.section{
+    display:none
+}
+
+.section.active{
+    display:block
+}
+
+.title{
+    margin-bottom:20px
+}
+
+.title h1{
+    margin:0 0 5px
+}
+
+.title p{
+    color:#64748b
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    margin-bottom:20px
+}
+
+.card,
+.panel,
+.scanner{
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:18px
+}
+
+.card h3{
+    margin:0 0 8px;
+    color:#64748b;
+    font-size:13px
+}
+
+.card strong{
+    font-size:28px
+}
+
+.group-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0
+}
+
+.group-buttons button{
+    padding:10px 17px;
+    border:0;
+    border-radius:8px;
+    background:#e2e8f0;
+    cursor:pointer;
+    font-weight:bold
+}
+
+.group-buttons button.active{
+    background:#1d4ed8;
+    color:#fff
+}
+
+.groups{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px
+}
+
+.group-card{
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:16px
+}
+
+.group-card h2{
+    margin:0 0 10px;
+    color:#1d4ed8
+}
+
+.table-wrap{
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    overflow:auto
+}
+
+table{
+    width:100%;
+    border-collapse:collapse
+}
+
+th,td{
+    padding:11px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:left;
+    font-size:14px
+}
+
+th{
+    background:#f8fafc;
+    white-space:nowrap
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold
+}
+
+.normal{
+    background:#dcfce7;
+    color:#166534
+}
+
+.yellow{
+    background:#fef3c7;
+    color:#92400e
+}
+
+.red{
+    background:#fee2e2;
+    color:#991b1b
+}
+
+.blue{
+    background:#dbeafe;
+    color:#1e40af
+}
+
+.gray{
+    background:#e2e8f0;
+    color:#475569
+}
+
+.filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:15px
+}
+
+.filters input,
+.filters select,
+.form-grid input,
+.form-grid select{
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    background:#fff
+}
+
+.scanner{
+    max-width:850px;
+    margin:20px auto;
+    text-align:center
+}
+
+.reader-buttons{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:15px 0
+}
+
+.reader-buttons button{
+    padding:10px 15px;
+    border:0;
+    border-radius:8px;
+    background:#e2e8f0;
+    cursor:pointer
+}
+
+.reader-buttons button.active{
+    background:#1d4ed8;
+    color:#fff
+}
+
+#barcodeInput{
+    width:100%;
+    padding:20px;
+    border:3px dashed #94a3b8;
+    border-radius:12px;
+    font-size:26px;
+    text-align:center
+}
+
+.message{
+    display:none;
+    margin-top:18px;
+    padding:20px;
+    border-radius:12px
+}
+
+.message.success{
+    background:#dcfce7;
+    color:#166534
+}
+
+.message.warning{
+    background:#fef3c7;
+    color:#92400e
+}
+
+.message.error{
+    background:#fee2e2;
+    color:#991b1b
+}
+
+.message.info{
+    background:#dbeafe;
+    color:#1e40af
+}
+
+.message.scan-animate{
+    display:block;
+    animation:scanSuccess .55s ease-out;
+    transform-origin:center
+}
+
+.message.scan-animate h2{
+    animation:scanText .45s ease-out
+}
+
+@keyframes scanSuccess{
+    0%{
+        transform:scale(.92);
+        opacity:.35
+    }
+
+    55%{
+        transform:scale(1.04);
+        opacity:1
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1
+    }
+}
+
+@keyframes scanText{
+    0%{
+        transform:translateY(8px);
+        opacity:0
+    }
+
+    100%{
+        transform:translateY(0);
+        opacity:1
+    }
+}
+
+.scan-lock{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:10px;
+    padding:7px 12px;
+    border-radius:20px;
+    background:#ffffffaa;
+    font-size:13px;
+    font-weight:bold
+}
+
+.scan-lock-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:currentColor;
+    animation:scanPulse 1s infinite
+}
+
+@keyframes scanPulse{
+    0%,100%{opacity:.35}
+    50%{opacity:1}
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:15px
+}
+
+.note{
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    padding:12px;
+    border-radius:8px;
+    color:#1e40af;
+    margin-bottom:15px
+}
+
+.danger-note{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    padding:12px;
+    border-radius:8px;
+    color:#9a3412;
+    margin-bottom:15px
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#0007;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:5000
+}
+
+.modal-box{
+    background:#fff;
+    border-radius:14px;
+    padding:22px;
+    max-width:900px;
+    width:94%;
+    max-height:85vh;
+    overflow:auto
+}
+
+.modal.show{
+    display:flex
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px
+}
+
+.small{
+    font-size:12px;
+    color:#64748b
+}
+
+#cameraBox{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border:1px solid #bfdbfe;
+    border-radius:12px;
+    background:#eff6ff
+}
+
+#cameraReader{
+    width:100%;
+    max-width:520px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:10px
+}
+
+.camera-note{
+    font-size:13px;
+    color:#475569;
+    margin:10px 0 0
+}
+
+/* =====================================
+   PROGRAMACIÓN
+===================================== */
+
+.programacion-panel{
+    margin-top:20px;
+}
+
+.programacion-tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:15px 0;
+}
+
+.programacion-tabs button{
+    border:0;
+    padding:10px 16px;
+    border-radius:8px;
+    background:#e2e8f0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.programacion-tabs button.active{
+    background:#1d4ed8;
+    color:#fff;
+}
+
+.programacion-table{
+    overflow:auto;
+}
+
+.programacion-table table{
+    min-width:950px;
+}
+
+.programacion-table th{
+    text-align:center;
+}
+
+.programacion-table td{
+    text-align:center;
+}
+
+.programacion-table td:first-child{
+    text-align:left;
+}
+
+.asistencia-p{
+    background:#dcfce7;
+    color:#166534;
+    font-weight:bold;
+    text-align:center!important;
+}
+
+.asistencia-r{
+    background:#fef3c7;
+    color:#92400e;
+    font-weight:bold;
+    text-align:center!important;
+}
+
+.asistencia-f{
+    background:#fee2e2;
+    color:#991b1b;
+    font-weight:bold;
+    text-align:center!important;
+}
+
+.programacion-seccion{
+    margin-top:25px;
+}
+
+.programacion-seccion h2{
+    margin-bottom:12px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1100px){
+
+    .cards{
+        grid-template-columns:repeat(3,1fr)
+    }
+
+    .groups{
+        grid-template-columns:repeat(2,1fr)
+    }
+
+    .form-grid{
+        grid-template-columns:repeat(2,1fr)
+    }
+
+}
+
+@media(max-width:700px){
+
+    .container{
+        display:block
+    }
+
+    aside{
+        width:100%;
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:5px
+    }
+
+    aside button{
+        margin:0
+    }
+
+    .cards,
+    .groups,
+    .form-grid{
+        grid-template-columns:1fr
+    }
+
+    main{
+        padding:12px
+    }
+
+    header{
+        padding:0 12px
+    }
+
+}
+
 </style>
 </head>
+
+
 <body>
-<div id="login"><div class="login-box"><h1>ISB</h1><p>Sistema de Control Escolar</p><input id="username" placeholder="Usuario"><input id="password" type="password" placeholder="Contraseña"><button class="btn" style="width:100%" onclick="login()">Iniciar sesión</button><p class="small" style="margin-top:15px">Usuario: admin · Contraseña: 1234</p></div></div>
+
+
+<!-- LOGIN -->
+
+<div id="login">
+
+    <div class="login-box">
+
+        <h1>ISB</h1>
+
+        <p>
+            Sistema de Control Escolar
+        </p>
+
+        <input
+            id="username"
+            placeholder="Usuario"
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Contraseña"
+        >
+
+        <button
+            class="btn"
+            style="width:100%"
+            onclick="login()"
+        >
+            Iniciar sesión
+        </button>
+
+        <p
+            class="small"
+            style="margin-top:15px"
+        >
+            Usuario: admin · Contraseña: 1234
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- APP -->
+
 <div id="app">
-<header><div><strong>Instituto Simón Bolívar</strong><div class="small" style="color:#cbd5e1">Control de asistencia y salidas</div></div><div style="text-align:right"><span id="clock"></span><br><span class="small" style="color:#cbd5e1" id="jornadaInfo"></span></div></header>
+
+
+<header>
+
+    <div>
+
+        <strong>
+            Instituto Simón Bolívar
+        </strong>
+
+        <div
+            class="small"
+            style="color:#cbd5e1"
+        >
+            Control de asistencia y salidas
+        </div>
+
+    </div>
+
+    <div style="text-align:right">
+
+        <span id="clock"></span>
+
+        <br>
+
+        <span
+            class="small"
+            style="color:#cbd5e1"
+            id="jornadaInfo"
+        ></span>
+
+    </div>
+
+</header>
+
+
 <div class="container">
+
+
+<!-- MENU -->
+
 <aside>
-<button class="active" onclick="showSection('dashboard',this)">📊 Dashboard</button>
-<button onclick="showSection('scanner',this)">📷 Lector</button>
-<button onclick="showSection('students',this)">👨‍🎓 Alumnos</button>
-<button onclick="showSection('attendance',this)">🕐 Asistencia</button>
-<button onclick="showSection('exits',this)">🚻 Salidas</button>
-<button onclick="showSection('readers',this)">🖥️ Lectores</button>
-<button onclick="showSection('barcodes',this)">🏷️ Códigos</button>
-<button onclick="showSection('history',this)">📚 Historial</button>
-<button onclick="logout()">🚪 Salir</button>
+
+    <button
+        class="active"
+        onclick="showSection('dashboard',this)"
+    >
+        📊 Dashboard
+    </button>
+
+    <button
+        onclick="showSection('scanner',this)"
+    >
+        📷 Lector
+    </button>
+
+    <button
+        onclick="showSection('students',this)"
+    >
+        👨‍🎓 Alumnos
+    </button>
+
+    <button
+        onclick="showSection('attendance',this)"
+    >
+        🕐 Asistencia
+    </button>
+
+    <button
+        onclick="showSection('attendanceHistory',this)"
+    >
+        📅 Historial de asistencias
+    </button>
+
+    <button
+        onclick="showSection('exits',this)"
+    >
+        🚻 Salidas
+    </button>
+
+    <div style="margin:16px 8px 8px;font-size:12px;font-weight:bold;color:#64748b;">
+        📚 MATERIAS
+    </div>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('ESPANOL',this)">
+        🇪🇸 Español
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('QUIMICA',this)">
+        ⚗️ Química
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('MATEMATICAS',this)">
+        📐 Matemáticas
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('HISTORIA',this)">
+        📜 Historia
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('PROGRAMACION',this)">
+        💻 Programación
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('FISICA',this)">
+        ⚛️ Física
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('ARTE',this)">
+        🎨 Arte
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('MUSICA',this)">
+        🎵 Música
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('INGLES',this)">
+        🇬🇧 Inglés
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('DIRECCION',this)">
+        🧑‍💼 Dirección
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('GEOGRAFIA',this)">
+        🌎 Geografía
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('FCYE',this)">
+        ⚖️ FCyE
+    </button>
+
+    <button class="materia-menu" onclick="seleccionarMateriaMenu('BIOLOGIA',this)">
+        🧬 Biología
+    </button>
+
+    <button
+        onclick="showSection('groupSummary',this)"
+    >
+        📊 Resumen por grupo
+    </button>
+
+    <button
+        onclick="showSection('readers',this)"
+    >
+        🖥️ Lectores
+    </button>
+
+    <button
+        onclick="showSection('barcodes',this)"
+    >
+        🏷️ Códigos
+    </button>
+
+    <button
+        onclick="showSection('history',this)"
+    >
+        📚 Historial
+    </button>
+
+    <button
+        onclick="logout()"
+    >
+        🚪 Salir
+    </button>
+
 </aside>
+
+
 <main>
-<section id="dashboard" class="section active"><div class="title"><h1>📊 Dashboard</h1><p>Jornada operativa actual</p></div><div class="cards"><div class="card"><h3>ALUMNOS</h3><strong id="totalStudents">0</strong></div><div class="card"><h3>PRESENTES</h3><strong id="presentCount">0</strong></div><div class="card"><h3>RETARDOS</h3><strong id="lateCount">0</strong></div><div class="card"><h3>EN BAÑO</h3><strong id="bathCount">0</strong></div><div class="card"><h3>ENFERMERÍA</h3><strong id="nurseCount">0</strong></div><div class="card"><h3>ALERTAS</h3><strong id="alertCount">0</strong></div></div><div class="groups" id="groupDashboard"></div><div class="panel" style="margin-top:15px"><h2>Movimientos recientes</h2><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Hora</th><th>Alumno</th><th>Grupo</th><th>Movimiento</th><th>Lector</th><th>Responsable</th></tr></thead><tbody id="dashboardTable"></tbody></table></div></div></section>
-<section id="scanner" class="section"><div class="scanner"><h1>📷 Lector de códigos</h1><p id="readerInfo">Seleccione un lector.</p><div class="reader-buttons" id="readerButtons"></div>
 
-<div class="reader-buttons">
-<button id="physicalReaderBtn" class="active" onclick="usarLectorFisico()">⌨️ Lector físico</button>
-<button id="phoneReaderBtn" onclick="iniciarCamara()">📱 Usar cámara del iPhone</button>
-<button id="stopCameraBtn" class="hidden" onclick="detenerCamara()">⏹ Detener cámara</button>
+
+<!-- =============================
+     DASHBOARD
+============================= -->
+
+<section
+    id="dashboard"
+    class="section active"
+>
+
+    <div class="title">
+
+        <h1>
+            📊 Dashboard
+        </h1>
+
+        <p>
+            Jornada operativa actual
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>ALUMNOS</h3>
+            <strong id="totalStudents">0</strong>
+        </div>
+
+        <div class="card">
+            <h3>PRESENTES</h3>
+            <strong id="presentCount">0</strong>
+        </div>
+
+        <div class="card">
+            <h3>RETARDOS</h3>
+            <strong id="lateCount">0</strong>
+        </div>
+
+        <div class="card">
+            <h3>EN BAÑO</h3>
+            <strong id="bathCount">0</strong>
+        </div>
+
+        <div class="card">
+            <h3>ENFERMERÍA</h3>
+            <strong id="nurseCount">0</strong>
+        </div>
+
+        <div class="card">
+            <h3>ALERTAS</h3>
+            <strong id="alertCount">0</strong>
+        </div>
+
+    </div>
+
+
+    <div
+        class="groups"
+        id="groupDashboard"
+    ></div>
+
+
+    <div
+        class="panel"
+        style="margin-top:15px"
+    >
+
+        <h2>
+            Movimientos recientes
+        </h2>
+
+        <div
+            class="table-wrap"
+            style="margin-top:12px"
+        >
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Hora</th>
+                        <th>Alumno</th>
+                        <th>Grupo</th>
+                        <th>Movimiento</th>
+                        <th>Lector</th>
+                        <th>Responsable</th>
+                    </tr>
+
+                </thead>
+
+                <tbody
+                    id="dashboardTable"
+                ></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     LECTOR
+============================= -->
+
+<section
+    id="scanner"
+    class="section"
+>
+
+    <div class="scanner">
+
+        <h1>
+            📷 Lector de códigos
+        </h1>
+
+        <p id="readerInfo">
+            Seleccione un lector.
+        </p>
+
+
+        <div
+            class="reader-buttons"
+            id="readerButtons"
+        ></div>
+
+
+        <div class="reader-buttons">
+
+            <button
+                id="physicalReaderBtn"
+                class="active"
+                onclick="usarLectorFisico()"
+            >
+                ⌨️ Lector físico
+            </button>
+
+            <button
+                id="phoneReaderBtn"
+                onclick="iniciarCamara()"
+            >
+                📱 Usar cámara del iPhone
+            </button>
+
+            <button
+                id="stopCameraBtn"
+                class="hidden"
+                onclick="detenerCamara()"
+            >
+                ⏹ Detener cámara
+            </button>
+
+        </div>
+
+
+        <div class="filters" style="justify-content:center;margin-top:10px">
+            <label style="font-weight:bold">Materia del lector:</label>
+            <select id="scanMateria" disabled style="font-weight:bold;min-width:220px">
+                <option value="GENERAL">Control general</option>
+                <option value="ESPANOL">Español</option>
+                <option value="QUIMICA">Química</option>
+                <option value="MATEMATICAS">Matemáticas</option>
+                <option value="HISTORIA">Historia</option>
+                <option value="PROGRAMACION">Programación</option>
+                <option value="FISICA">Física</option>
+                <option value="ARTE">Arte</option>
+                <option value="MUSICA">Música</option>
+                <option value="INGLES">Inglés</option>
+                <option value="DIRECCION">Dirección</option>
+                <option value="GEOGRAFIA">Geografía</option>
+                <option value="FCYE">FCyE</option>
+                <option value="BIOLOGIA">Biología</option>
+            </select>
+            <span class="small">El lector seleccionado determina automáticamente la materia.</span>
+        </div>
+
+        <input
+            id="barcodeInput"
+            autocomplete="off"
+            placeholder="Escanee el código y presione Enter"
+        >
+
+
+        <div id="cameraBox">
+
+            <div id="cameraReader"></div>
+
+            <p class="camera-note">
+                Apunta la cámara trasera al código de barras del alumno.
+            </p>
+
+        </div>
+
+
+        <div
+            id="scanMessage"
+            class="message"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     ALUMNOS
+============================= -->
+
+<section
+id="students"
+class="section"
+>
+
+    <div class="title">
+        <h1>👨‍🎓 Lista de alumnos</h1>
+        <p>Lista actualizada automáticamente · <b id="studentsTodayLabel"></b></p>
+    </div>
+
+    <div class="note">
+        <b>📅 Día actual:</b> <span id="studentsTodayFull"></span><br>
+        Los alumnos se toman directamente de <b>ALUMNOS</b>.
+        Baños y enfermería muestran solamente los movimientos del día actual.
+    </div>
+
+    <div class="student-toolbar">
+        <input
+            id="studentSearch"
+            placeholder="🔎 Buscar alumno, matrícula o código..."
+            oninput="renderStudents()"
+        >
+        <button class="btn light" onclick="actualizarListaHoy()">🔄 Actualizar</button>
+    </div>
+
+    <div class="group-buttons" id="studentGroups"></div>
+
+    <div class="list-summary">
+        <div class="list-summary-card">
+            <span>Alumnos</span>
+            <b id="studentsShownCount">0</b>
+        </div>
+        <div class="list-summary-card">
+            <span>Baños hoy</span>
+            <b id="studentsBathCount">0</b>
+        </div>
+        <div class="list-summary-card">
+            <span>Enfermería hoy</span>
+            <b id="studentsNurseCount">0</b>
+        </div>
+        <div class="list-summary-card">
+            <span>Fuera ahora</span>
+            <b id="studentsOutCount">0</b>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                            <th>Alumno</th>
+                            <th>Grupo</th>
+                            <th>Matrícula</th>
+                            <th>Baños</th>
+                            <th>Enfermería</th>
+                            <th>Estado</th>
+                            <th>Historial</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody
+                id="studentsTable"
+            ></tbody>
+
+        </table>
+
+    </div>
+
+
+</section>
+
+
+<!-- =============================
+     ASISTENCIA
+============================= -->
+
+<section
+    id="attendance"
+    class="section"
+>
+
+    <div class="title">
+
+        <h1>
+            🕐 Asistencia
+        </h1>
+
+        <p>
+            Registros de la jornada actual
+        </p>
+
+    </div>
+
+
+    <div
+        class="group-buttons"
+        id="attendanceGroups"
+    ></div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Alumno</th>
+                    <th>Grupo</th>
+                    <th>Estado</th>
+                    <th>Lector</th>
+                    <th>Responsable</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody
+                id="attendanceTable"
+            ></tbody>
+
+        </table>
+
+    </div>
+
+
+
+
+</section>
+
+
+<!-- =============================
+     HISTORIAL DE ASISTENCIAS
+============================= -->
+
+<section
+    id="attendanceHistory"
+    class="section"
+>
+
+    <div class="title">
+        <h1>📅 Historial de asistencias</h1>
+        <p>
+            Consulta cualquier fecha registrada sin borrar los días anteriores.
+        </p>
+    </div>
+
+    <div class="history-filters">
+
+        <div>
+            <label>📅 Fecha</label>
+            <input
+                type="date"
+                id="historyDate"
+                onchange="renderAttendanceHistory()"
+            >
+        </div>
+
+        <div>
+            <label>👥 Grupo</label>
+            <select
+                id="historyGroup"
+                onchange="renderAttendanceHistory()"
+            >
+                <option value="TODOS">Todos los grupos</option>
+                <option value="1A">1A</option>
+                <option value="1B">1B</option>
+                <option value="2A">2A</option>
+                <option value="2B">2B</option>
+                <option value="3A">3A</option>
+                <option value="3B">3B</option>
+            </select>
+        </div>
+
+        <div>
+            <label>📚 Materia</label>
+            <select
+                id="historyMateria"
+                onchange="renderAttendanceHistory()"
+            >
+                <option value="TODAS">Todas las materias</option>
+                <option value="ESPANOL">Español</option>
+                <option value="QUIMICA">Química</option>
+                <option value="MATEMATICAS">Matemáticas</option>
+                <option value="HISTORIA">Historia</option>
+                <option value="PROGRAMACION">Programación</option>
+                <option value="FISICA">Física</option>
+                <option value="ARTE">Arte</option>
+                <option value="MUSICA">Música</option>
+                <option value="INGLES">Inglés</option>
+                <option value="DIRECCION">Dirección</option>
+                <option value="GEOGRAFIA">Geografía</option>
+                <option value="FCYE">FCyE</option>
+                <option value="BIOLOGIA">Biología</option>
+            </select>
+        </div>
+
+        <div>
+            <label>🔎 Buscar</label>
+            <input
+                id="historySearch"
+                placeholder="Nombre o matrícula..."
+                oninput="renderAttendanceHistory()"
+            >
+        </div>
+
+    </div>
+
+    <div class="history-actions">
+        <button class="btn light" onclick="historialHoy()">
+            📅 Hoy
+        </button>
+
+        <button class="btn light" onclick="mostrarTodasLasFechas()">
+            📚 Todas las fechas
+        </button>
+
+        <button class="btn" onclick="actualizarHistorialAsistencia()">
+            🔄 Actualizar
+        </button>
+    </div>
+
+    <div class="history-summary" id="attendanceHistorySummary"></div>
+
+    <div class="table-wrap">
+
+        <table id="attendanceHistoryTable">
+
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Alumno</th>
+                    <th>Grupo</th>
+                    <th>Matrícula</th>
+                    <th>Materia</th>
+                    <th>Estado</th>
+                    <th>Lector</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceHistoryBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     SALIDAS
+============================= -->
+
+<section
+    id="exits"
+    class="section"
+>
+
+    <div class="title">
+
+        <h1>
+            🚻 Salidas
+        </h1>
+
+        <p>
+            Control de baños y enfermería de la jornada actual
+        </p>
+
+    </div>
+
+
+    <div
+        class="group-buttons"
+        id="exitGroups"
+    ></div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Alumno</th>
+                    <th>Grupo</th>
+                    <th>Motivo</th>
+                    <th>Salida</th>
+                    <th>Regreso</th>
+                    <th>Tiempo</th>
+                    <th>Baños hoy</th>
+                    <th>Enfermería hoy</th>
+                    <th>Responsable</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody
+                id="exitsTable"
+            ></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     MATERIAS
+============================= -->
+
+<section
+    id="materias"
+    class="section"
+>
+
+    <div class="title">
+        <h1>📚 Control por materias</h1>
+        <p>Selecciona una materia y después el grupo. Cada materia contiene los 6 grupos de secundaria: 1A, 1B, 2A, 2B, 3A y 3B.</p>
+    </div>
+
+    <div class="panel">
+        <div class="note">
+            Los registros se filtran por <b>materia</b>, <b>grado</b> y <b>grupo</b>.
+            Para registrar asistencia desde el lector, selecciona primero la materia en el apartado <b>Lector</b>.
+        </div>
+
+        <h3>Materia</h3>
+        <div class="programacion-tabs" id="materiasTabs"></div>
+
+        <h3 style="margin-top:20px">Grupo</h3>
+        <div class="programacion-tabs" id="materiasGroups"></div>
+
+        <div class="programacion-tabs">
+            <button id="materiaAsistenciaBtn" class="active" onclick="mostrarMateriaApartado('asistencia')">📅 Asistencia</button>
+            <button id="materiaSalidasBtn" onclick="mostrarMateriaApartado('salidas')">🚪 Salidas</button>
+        </div>
+    </div>
+
+    <div id="materiaAsistencia" class="programacion-seccion">
+        <div class="panel">
+            <div class="filters">
+                <select id="materiaAnio" onchange="renderMateria()"></select>
+                <select id="materiaMes" onchange="renderMateria()">
+                    <option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option>
+                    <option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option>
+                    <option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option>
+                    <option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option>
+                </select>
+            </div>
+
+            <h2 id="materiaAsistenciaTitulo">📅 Asistencia mensual</h2>
+
+            <div class="programacion-table table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th>Matrícula</th>
+                            <th id="matDia1">1</th><th id="matDia2">2</th><th id="matDia3">3</th><th id="matDia4">4</th><th id="matDia5">5</th>
+                            <th id="matDia6">6</th><th id="matDia7">7</th><th id="matDia8">8</th><th id="matDia9">9</th><th id="matDia10">10</th>
+                            <th id="matDia11">11</th><th id="matDia12">12</th><th id="matDia13">13</th><th id="matDia14">14</th><th id="matDia15">15</th>
+                            <th id="matDia16">16</th><th id="matDia17">17</th><th id="matDia18">18</th><th id="matDia19">19</th><th id="matDia20">20</th>
+                            <th id="matDia21">21</th><th id="matDia22">22</th><th id="matDia23">23</th><th id="matDia24">24</th><th id="matDia25">25</th>
+                            <th id="matDia26">26</th><th id="matDia27">27</th><th id="matDia28">28</th><th id="matDia29">29</th><th id="matDia30">30</th><th id="matDia31">31</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materiaAsistenciaTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="materiaSalidas" class="programacion-seccion hidden">
+        <div class="panel">
+            <h2 id="materiaSalidasTitulo">🚪 Entradas y salidas</h2>
+            <p class="small">Salidas filtradas por materia, grado y grupo.</p>
+
+            <div class="filters">
+                <select id="materiaSalidasAnio" onchange="renderMateriaSalidas()"></select>
+                <select id="materiaSalidasMes" onchange="renderMateriaSalidas()">
+                    <option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option>
+                    <option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option>
+                    <option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option>
+                    <option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option>
+                </select>
+            </div>
+
+            <div class="programacion-table table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th><th>Día</th><th>Hora salida</th><th>Hora regreso</th>
+                            <th>Alumno</th><th>Matrícula</th><th>Lector</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materiaSalidasTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- =============================
+     RESUMEN POR GRUPO
+============================= -->
+
+<section id="groupSummary" class="section">
+
+    <div class="title">
+        <h1>📊 Resumen por grupo</h1>
+        <p>
+            Consulta rápida de asistencia y salidas al baño por grupo.
+            Los datos se actualizan automáticamente.
+        </p>
+    </div>
+
+    <div class="panel">
+        <div class="student-toolbar">
+            <div>
+                <b>📅 Fecha:</b>
+                <span id="summaryDate"></span>
+            </div>
+
+            <button class="btn light" onclick="actualizarResumenGrupos()">
+                🔄 Actualizar
+            </button>
+        </div>
+
+        <div class="group-summary-cards" id="groupSummaryCards"></div>
+    </div>
+
+    <div class="panel">
+        <h2>🕐 Asistencia del día</h2>
+
+        <div class="table-wrap">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Grupo</th>
+                        <th>Alumnos</th>
+                        <th>Presentes</th>
+                        <th>Retardos</th>
+                        <th>Faltas</th>
+                        <th>% Asistencia</th>
+                    </tr>
+                </thead>
+
+                <tbody id="groupAttendanceSummary"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>🚻 Salidas al baño del día</h2>
+
+        <div class="table-wrap">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Grupo</th>
+                        <th>Alumnos</th>
+                        <th>Salidas</th>
+                        <th>Promedio por alumno</th>
+                        <th>Alumno con más salidas</th>
+                    </tr>
+                </thead>
+
+                <tbody id="groupBathroomSummary"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- =============================
+     LECTORES
+============================= -->
+
+<section
+    id="readers"
+    class="section"
+>
+
+    <div class="title">
+
+        <h1>
+            🖥️ Lectores
+        </h1>
+
+        <p>
+            Alta y control de lectores
+        </p>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="form-grid">
+
+            <input
+                id="newReaderId"
+                placeholder="ID: LECTOR-004"
+            >
+
+            <input
+                id="newReaderResponsible"
+                placeholder="Responsable"
+            >
+
+            <input
+                id="newReaderLocation"
+                placeholder="Ubicación"
+            >
+
+            <select id="newReaderFunction">
+
+                <option value="ASISTENCIA">
+                    Asistencia
+                </option>
+
+                <option value="SALIDA">
+                    Salida
+                </option>
+
+                <option value="ENFERMERIA">
+                    Enfermería
+                </option>
+
+                <option value="GENERAL">
+                    General
+                </option>
+
+            </select>
+
+            <select id="newReaderMateria">
+                <option value="">Selecciona materia</option>
+                <option value="ESPANOL">Español</option>
+                <option value="QUIMICA">Química</option>
+                <option value="MATEMATICAS">Matemáticas</option>
+                <option value="HISTORIA">Historia</option>
+                <option value="PROGRAMACION">Programación</option>
+                <option value="FISICA">Física</option>
+                <option value="ARTE">Arte</option>
+                <option value="MUSICA">Música</option>
+                <option value="INGLES">Inglés</option>
+                <option value="DIRECCION">Dirección</option>
+                <option value="GEOGRAFIA">Geografía</option>
+                <option value="FCYE">FCyE</option>
+                <option value="BIOLOGIA">Biología</option>
+            </select>
+
+        </div>
+
+
+        <button
+            class="btn"
+            onclick="addReader()"
+        >
+            Agregar lector
+        </button>
+
+
+        <div
+            id="readerAddMessage"
+            class="message"
+        ></div>
+
+    </div>
+
+
+    <div
+        class="table-wrap"
+        style="margin-top:15px"
+    >
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Lector</th>
+                    <th>Responsable</th>
+                    <th>Ubicación</th>
+                    <th>Función</th>
+                    <th>Materia</th>
+                    <th>Estado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody
+                id="readersTable"
+            ></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     CODIGOS
+============================= -->
+
+<section
+    id="barcodes"
+    class="section"
+>
+
+    <div class="title">
+
+        <h1>
+            🏷️ Códigos de barras
+        </h1>
+
+        <p>
+            Consulta de respaldo para credenciales extraviadas.
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <input
+            id="barcodeSearch"
+            placeholder="Buscar por nombre, matrícula o código"
+            oninput="renderBarcodes()"
+        >
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID Registro</th>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Grado</th>
+                    <th>Grupo</th>
+                    <th>Código</th>
+                    <th>Estado</th>
+                    <th>Generado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody
+                id="barcodesTable"
+            ></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =============================
+     HISTORIAL
+============================= -->
+
+<section
+    id="history"
+    class="section"
+>
+
+    <div class="title">
+
+        <h1>
+            📚 Historial de alumno
+        </h1>
+
+        <p>
+            Consulta todas sus salidas.
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <input
+            id="historyMatricula"
+            placeholder="Matrícula o código"
+        >
+
+        <button
+            class="btn"
+            onclick="consultHistory()"
+        >
+            Consultar
+        </button>
+
+    </div>
+
+
+    <div
+        id="historyResult"
+    ></div>
+
+</section>
+
+
+</main>
+
 </div>
 
-<input id="barcodeInput" autocomplete="off" placeholder="Escanee el código y presione Enter">
-
-<div id="cameraBox">
-<div id="cameraReader"></div>
-<p class="camera-note">Apunta la cámara trasera al código de barras del alumno.</p>
 </div>
 
-<div id="scanMessage" class="message"></div></div></section>
-<section id="students" class="section"><div class="title"><h1>👨‍🎓 Alumnos</h1><p>Los alumnos se agregan directamente en la hoja ALUMNOS de Google Sheets. La página se actualiza automáticamente.</p></div><div class="note">En <b>ALUMNOS</b> captura solamente <b>Nombre, Grado y Grupo</b>. La matrícula, código y estado se generan automáticamente por Apps Script.</div><div class="filters"><input id="studentSearch" placeholder="Buscar nombre, matrícula o código" oninput="renderStudents()"></div><div class="group-buttons" id="studentGroups"></div><div class="table-wrap"><table><thead><tr><th>Matrícula</th><th>Alumno</th><th>Grado</th><th>Grupo</th><th>Código</th><th>Baños hoy</th><th>Enfermería hoy</th><th>Estado</th><th>Historial</th></tr></thead><tbody id="studentsTable"></tbody></table></div></section>
-<section id="attendance" class="section"><div class="title"><h1>🕐 Asistencia</h1><p>Registros de la jornada actual</p></div><div class="group-buttons" id="attendanceGroups"></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Alumno</th><th>Grupo</th><th>Estado</th><th>Lector</th><th>Responsable</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></section>
-<section id="exits" class="section"><div class="title"><h1>🚻 Salidas</h1><p>Control de baños y enfermería de la jornada actual</p></div><div class="group-buttons" id="exitGroups"></div><div class="table-wrap"><table><thead><tr><th>Alumno</th><th>Grupo</th><th>Motivo</th><th>Salida</th><th>Regreso</th><th>Tiempo</th><th>Baños hoy</th><th>Enfermería hoy</th><th>Responsable</th></tr></thead><tbody id="exitsTable"></tbody></table></div></section>
-<section id="readers" class="section"><div class="title"><h1>🖥️ Lectores</h1><p>Alta y control de lectores</p></div><div class="panel"><div class="form-grid"><input id="newReaderId" placeholder="ID: LECTOR-004"><input id="newReaderResponsible" placeholder="Responsable"><input id="newReaderLocation" placeholder="Ubicación"><select id="newReaderFunction"><option value="ASISTENCIA">Asistencia</option><option value="BAÑO">Baño</option><option value="ENFERMERIA">Enfermería</option></select></div><button class="btn" onclick="addReader()">Agregar lector</button><div id="readerAddMessage" class="message"></div></div><div class="table-wrap" style="margin-top:15px"><table><thead><tr><th>Lector</th><th>Responsable</th><th>Ubicación</th><th>Función</th><th>Estado</th></tr></thead><tbody id="readersTable"></tbody></table></div></section>
-<section id="barcodes" class="section"><div class="title"><h1>🏷️ Códigos de barras</h1><p>Consulta de respaldo para credenciales extraviadas.</p></div><div class="filters"><input id="barcodeSearch" placeholder="Buscar por nombre, matrícula o código" oninput="renderBarcodes()"></div><div class="table-wrap"><table><thead><tr><th>ID Registro</th><th>Matrícula</th><th>Nombre</th><th>Grado</th><th>Grupo</th><th>Código</th><th>Estado</th><th>Generado</th></tr></thead><tbody id="barcodesTable"></tbody></table></div></section>
-<section id="history" class="section"><div class="title"><h1>📚 Historial de alumno</h1><p>Consulta todas sus salidas.</p></div><div class="filters"><input id="historyMatricula" placeholder="Matrícula o código"><button class="btn" onclick="consultHistory()">Consultar</button></div><div id="historyResult"></div></section>
-</main></div></div>
-<div id="modal" class="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Historial</h2><button class="btn secondary" onclick="closeModal()">Cerrar</button></div><div id="modalBody"></div></div></div>
+
+<!-- MODAL -->
+
+<div
+    id="modal"
+    class="modal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2
+                id="modalTitle"
+            >
+                Historial
+            </h2>
+
+            <button
+                class="btn secondary"
+                onclick="closeModal()"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+
+        <div
+            id="modalBody"
+        ></div>
+
+    </div>
+
+</div>
+
+
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbyEb0Z2FPE563lVoS5UZ18Jlt8FHQ62m0GS56nxC_sfOL7JvqP2yhGUssdRgLt29srC5g/exec';
-let datos={alumnos:[],asistencia:[],salidas:[],lectores:[],codigos:[],jornada:null};
-let lectorActual='LECTOR-001';
-let cameraScanner=null;
-let cameraRunning=false;
-let cameraProcessing=false;
-let grupoStudents='TODOS',grupoAttendance='TODOS',grupoExits='TODOS';
-const grupos=['1A','1B','2A','2B','3A','3B'];
 
-function login(){if(document.getElementById('username').value.trim()==='admin'&&document.getElementById('password').value.trim()==='1234'){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';cargarDatos();setTimeout(()=>document.getElementById('barcodeInput').focus(),300)}else alert('Usuario o contraseña incorrectos.');}
-function logout(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='flex';}
-function showSection(id,btn){
-if(id!=='scanner')detenerCamara();
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-if(id==='scanner'&&!cameraRunning)setTimeout(()=>document.getElementById('barcodeInput').focus(),100);
+/*******************************************************
+ * CONFIGURACIÓN
+ *******************************************************/
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbwB5SWiJ6LXBpf8-6-A0UeswjMTgduuIa62y2NM4KHHdmlH5yaPQ43vJV1-seFo6_bUqA/exec';
+
+
+/*******************************************************
+ * DATOS
+ *******************************************************/
+
+let datos = {
+
+    alumnos:[],
+    asistencia:[],
+    salidas:[],
+    lectores:[],
+    codigos:[],
+    jornada:null
+
+};
+
+
+let lectorActual =
+    'LECTOR-001';
+
+
+let cameraScanner =
+    null;
+
+
+let cameraRunning =
+    false;
+
+
+let cameraProcessing =
+    false;
+
+
+let lastScannedCode =
+    '';
+
+
+let lastScannedTime =
+    0;
+
+
+let scanCooldownTimer =
+    null;
+
+
+let scanLocked =
+    false;
+
+
+let grupoStudents =
+    'TODOS';
+
+
+let grupoAttendance =
+    'TODOS';
+
+
+let grupoExits =
+    'TODOS';
+
+
+let grupoProgramacion =
+    '1A';
+
+
+const grupos = [
+    '1A',
+    '1B',
+    '2A',
+    '2B',
+    '3A',
+    '3B'
+];
+
+const materias = [
+    {id:'ESPANOL', nombre:'Español'},
+    {id:'QUIMICA', nombre:'Química'},
+    {id:'MATEMATICAS', nombre:'Matemáticas'},
+    {id:'HISTORIA', nombre:'Historia'},
+    {id:'PROGRAMACION', nombre:'Programación'},
+    {id:'FISICA', nombre:'Física'},
+    {id:'ARTE', nombre:'Arte'},
+    {id:'MUSICA', nombre:'Música'},
+    {id:'INGLES', nombre:'Inglés'},
+    {id:'DIRECCION', nombre:'Dirección'},
+    {id:'GEOGRAFIA', nombre:'Geografía'},
+    {id:'FCYE', nombre:'FCyE'},
+    {id:'BIOLOGIA', nombre:'Biología'}
+];
+
+let materiaActual = 'ESPANOL';
+let grupoMateria = '1A';
+
+
+/*******************************************************
+ * LOGIN
+ *******************************************************/
+
+function login(){
+
+    if(
+        document
+        .getElementById('username')
+        .value
+        .trim()
+        ===
+        'admin'
+
+        &&
+
+        document
+        .getElementById('password')
+        .value
+        .trim()
+        ===
+        '1234'
+    ){
+
+        document
+        .getElementById('login')
+        .style
+        .display =
+        'none';
+
+
+        document
+        .getElementById('app')
+        .style
+        .display =
+        'block';
+
+
+        cargarDatos();
+
+
+        setTimeout(
+            ()=>{
+                document
+                .getElementById(
+                    'barcodeInput'
+                )
+                .focus();
+            },
+            300
+        );
+
+    }
+
+    else{
+
+        alert(
+            'Usuario o contraseña incorrectos.'
+        );
+
+    }
+
 }
-function clock(){document.getElementById('clock').textContent=new Date().toLocaleString('es-MX');}setInterval(clock,1000);clock();
-function api(action,params,cb){const callback='cb_'+Date.now()+'_'+Math.floor(Math.random()*10000);window[callback]=r=>{delete window[callback];cb(r)};const q=Object.keys(params||{}).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&');const s=document.createElement('script');s.src=API_URL+'?action='+encodeURIComponent(action)+(q?'&'+q:'')+'&callback='+callback;s.onerror=()=>{delete window[callback];cb({ok:false,mensaje:'No se pudo conectar con Apps Script.'})};document.body.appendChild(s);setTimeout(()=>s.remove(),15000);}
-function cargarDatos(){api('datos',{},r=>{if(r&&r.ok){datos=r;renderAll();document.getElementById('jornadaInfo').textContent='Jornada: '+(r.jornada?r.jornada.fecha:'-');}});}
-setInterval(()=>{if(document.getElementById('app').style.display==='block')cargarDatos()},5000);
-function setReader(id,btn){lectorActual=id;document.querySelectorAll('#readerButtons button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const r=(datos.lectores||[]).find(x=>String(x['ID Lector'])===id);document.getElementById('readerInfo').textContent=r?r['ID Lector']+' | '+r['Responsable']+' | '+r['Ubicación']:'Lector seleccionado';document.getElementById('barcodeInput').focus();}
 
-function usarLectorFisico(){
-detenerCamara();
-document.getElementById('physicalReaderBtn').classList.add('active');
-document.getElementById('phoneReaderBtn').classList.remove('active');
-setTimeout(()=>document.getElementById('barcodeInput').focus(),200);
+
+/*******************************************************
+ * LOGOUT
+ *******************************************************/
+
+function logout(){
+
+    document
+    .getElementById('app')
+    .style
+    .display =
+    'none';
+
+
+    document
+    .getElementById('login')
+    .style
+    .display =
+    'flex';
+
 }
 
-async function iniciarCamara(){
-if(cameraRunning)return;
 
-if(typeof Html5Qrcode==='undefined'){
-alert('No se pudo cargar el lector de cámara. Revisa tu conexión a Internet.');
-return;
+/*******************************************************
+ * SECCIONES
+ *******************************************************/
+
+function showSection(
+    id,
+    btn
+){
+
+    if(
+        id !==
+        'scanner'
+    ){
+
+        detenerCamara();
+
+    }
+
+
+    document
+    .querySelectorAll(
+        '.section'
+    )
+    .forEach(
+        s =>
+        s.classList.remove(
+            'active'
+        )
+    );
+
+
+    document
+    .getElementById(id)
+    .classList.add(
+        'active'
+    );
+
+
+    document
+    .querySelectorAll(
+        'aside button'
+    )
+    .forEach(
+        b =>
+        b.classList.remove(
+            'active'
+        )
+    );
+
+
+    btn.classList.add(
+        'active'
+    );
+
+
+    if(
+        id ===
+        'scanner'
+
+        &&
+
+        !cameraRunning
+    ){
+
+        setTimeout(
+            () =>
+            document
+            .getElementById(
+                'barcodeInput'
+            )
+            .focus(),
+            100
+        );
+
+    }
+
 }
 
-document.getElementById('cameraBox').style.display='block';
-document.getElementById('physicalReaderBtn').classList.remove('active');
-document.getElementById('phoneReaderBtn').classList.add('active');
-document.getElementById('stopCameraBtn').classList.remove('hidden');
-document.getElementById('barcodeInput').blur();
-cameraProcessing=false;
 
-try{
-cameraScanner=new Html5Qrcode('cameraReader');
+/*******************************************************
+ * RELOJ
+ *******************************************************/
 
-await cameraScanner.start(
-{facingMode:'environment'},
-{
-fps:10,
-qrbox:{width:280,height:180},
-formatsToSupport:[
-Html5QrcodeSupportedFormats.CODE_128,
-Html5QrcodeSupportedFormats.CODE_39,
-Html5QrcodeSupportedFormats.CODE_93,
-Html5QrcodeSupportedFormats.EAN_13,
-Html5QrcodeSupportedFormats.EAN_8,
-Html5QrcodeSupportedFormats.UPC_A,
-Html5QrcodeSupportedFormats.UPC_E
-]
-},
-(decodedText)=>{
-if(cameraProcessing)return;
-cameraProcessing=true;
-detenerCamara();
-scan(decodedText);
-},
-(errorMessage)=>{}
+function clock(){
+
+    document
+    .getElementById(
+        'clock'
+    )
+    .textContent =
+    new Date()
+    .toLocaleString(
+        'es-MX'
+    );
+
+}
+
+setInterval(
+    clock,
+    1000
 );
 
-cameraRunning=true;
+clock();
 
-const box=document.getElementById('scanMessage');
-box.className='message info';
-box.innerHTML='<h2>📱 Cámara activa</h2><p>Apunta al código de barras del alumno.</p>';
-box.style.display='block';
 
-}catch(error){
-console.error(error);
-document.getElementById('cameraBox').style.display='none';
-document.getElementById('stopCameraBtn').classList.add('hidden');
-document.getElementById('physicalReaderBtn').classList.add('active');
-document.getElementById('phoneReaderBtn').classList.remove('active');
+/*******************************************************
+ * API
+ *******************************************************/
 
-alert('No se pudo abrir la cámara. En el iPhone usa Safari, permite el acceso a la cámara y abre la página mediante HTTPS.');
+function api(
+    action,
+    params,
+    cb
+){
+
+    const callback =
+        'cb_' +
+        Date.now() +
+        '_' +
+        Math.floor(
+            Math.random()*10000
+        );
+
+
+    window[callback] =
+        r => {
+
+            delete window[
+                callback
+            ];
+
+            cb(r);
+
+        };
+
+
+    const q =
+        Object
+        .keys(
+            params || {}
+        )
+        .map(
+            k =>
+            encodeURIComponent(k)
+            +
+            '='
+            +
+            encodeURIComponent(
+                params[k]
+            )
+        )
+        .join('&');
+
+
+    const s =
+        document
+        .createElement(
+            'script'
+        );
+
+
+    s.src =
+        API_URL
+        +
+        '?action='
+        +
+        encodeURIComponent(
+            action
+        )
+        +
+        (
+            q
+            ?
+            '&'+q
+            :
+            ''
+        )
+        +
+        '&callback='
+        +
+        callback;
+
+
+    s.onerror =
+        () => {
+
+            delete window[
+                callback
+            ];
+
+            cb({
+
+                ok:false,
+
+                mensaje:
+                'No se pudo conectar con Apps Script.'
+
+            });
+
+        };
+
+
+    document
+    .body
+    .appendChild(s);
+
+
+    setTimeout(
+        () =>
+        s.remove(),
+        15000
+    );
+
 }
+
+
+/*******************************************************
+ * CARGAR DATOS
+ *******************************************************/
+
+function cargarDatos(){
+
+    api(
+        'datos',
+        {},
+        r => {
+
+            if(
+                r &&
+                r.ok
+            ){
+
+                datos =
+                    r;
+
+
+                renderAll();
+
+
+                document
+                .getElementById(
+                    'jornadaInfo'
+                )
+                .textContent =
+                'Jornada: '
+                +
+                (
+                    r.jornada
+                    ?
+                    r.jornada.fecha
+                    :
+                    '-'
+                );
+
+            }
+
+        }
+    );
+
 }
+
+
+setInterval(
+    () => {
+
+        if(
+            document
+            .getElementById(
+                'app'
+            )
+            .style
+            .display
+            ===
+            'block'
+        ){
+
+            cargarDatos();
+
+        }
+
+    },
+    5000
+);
+
+
+/*******************************************************
+ * LECTOR
+ *******************************************************/
+
+function setReader(
+    id,
+    btn
+){
+
+    lectorActual = id;
+
+    document
+    .querySelectorAll(
+        '#readerButtons button'
+    )
+    .forEach(
+        b => b.classList.remove('active')
+    );
+
+    if(btn){
+        btn.classList.add('active');
+    }
+
+    const r =
+        (datos.lectores || [])
+        .find(
+            x => String(x['ID Lector'] || x.ID || '') === String(id)
+        );
+
+    const materiaSelect =
+        document.getElementById('scanMateria');
+
+    const materia =
+        String(r?.['Materia'] || '')
+        .trim()
+        .toUpperCase();
+
+    if(materiaSelect){
+        materiaSelect.value = materia || 'GENERAL';
+    }
+
+    const info =
+        document.getElementById('readerInfo');
+
+    if(info){
+        info.textContent = r
+            ? String(r['ID Lector'] || r.ID || '') +
+              ' | ' + String(r['Responsable'] || '') +
+              ' | ' + String(r['Ubicación'] || '') +
+              ' | ' + (materia ? nombreMateria(materia) : 'Control general') +
+              ' | ' + String(r['Función'] || '')
+            : 'Lector seleccionado';
+    }
+
+    document
+    .getElementById('barcodeInput')
+    .focus();
+
+}
+
+/*******************************************************
+ * LECTOR FÍSICO
+ *******************************************************/
+
+function usarLectorFisico(){
+
+    detenerCamara();
+
+
+    document
+    .getElementById(
+        'physicalReaderBtn'
+    )
+    .classList
+    .add(
+        'active'
+    );
+
+
+    document
+    .getElementById(
+        'phoneReaderBtn'
+    )
+    .classList
+    .remove(
+        'active'
+    );
+
+
+    setTimeout(
+        () =>
+        document
+        .getElementById(
+            'barcodeInput'
+        )
+        .focus(),
+        200
+    );
+
+}
+
+
+/*******************************************************
+ * CAMARA
+ *******************************************************/
+
+async function iniciarCamara(){
+
+    if(
+        cameraRunning
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        typeof Html5Qrcode ===
+        'undefined'
+    ){
+
+        alert(
+            'No se pudo cargar el lector de cámara.'
+        );
+
+        return;
+
+    }
+
+
+    document
+    .getElementById(
+        'cameraBox'
+    )
+    .style
+    .display =
+    'block';
+
+
+    document
+    .getElementById(
+        'physicalReaderBtn'
+    )
+    .classList
+    .remove(
+        'active'
+    );
+
+
+    document
+    .getElementById(
+        'phoneReaderBtn'
+    )
+    .classList
+    .add(
+        'active'
+    );
+
+
+    document
+    .getElementById(
+        'stopCameraBtn'
+    )
+    .classList
+    .remove(
+        'hidden'
+    );
+
+
+    document
+    .getElementById(
+        'barcodeInput'
+    )
+    .blur();
+
+
+    cameraProcessing =
+        false;
+
+
+    try{
+
+        cameraScanner =
+            new Html5Qrcode(
+                'cameraReader'
+            );
+
+
+        await cameraScanner.start(
+
+            {
+                facingMode:
+                'environment'
+            },
+
+            {
+                fps:10,
+
+                qrbox:{
+                    width:280,
+                    height:180
+                },
+
+                formatsToSupport:[
+
+                    Html5QrcodeSupportedFormats.CODE_128,
+
+                    Html5QrcodeSupportedFormats.CODE_39,
+
+                    Html5QrcodeSupportedFormats.CODE_93,
+
+                    Html5QrcodeSupportedFormats.EAN_13,
+
+                    Html5QrcodeSupportedFormats.EAN_8,
+
+                    Html5QrcodeSupportedFormats.UPC_A,
+
+                    Html5QrcodeSupportedFormats.UPC_E
+
+                ]
+
+            },
+
+            decodedText => {
+
+                const code =
+                    String(
+                        decodedText ||
+                        ''
+                    )
+                    .trim();
+
+
+                if(
+                    !code
+                ){
+
+                    return;
+
+                }
+
+
+                const now =
+                    Date.now();
+
+
+                if(
+                    code ===
+                    lastScannedCode
+
+                    &&
+
+                    (
+                        now -
+                        lastScannedTime
+                    )
+                    <
+                    5000
+                ){
+
+                    return;
+
+                }
+
+
+                lastScannedCode =
+                    code;
+
+
+                lastScannedTime =
+                    now;
+
+
+                cameraProcessing =
+                    true;
+
+
+                scanConMateria(
+                    code,
+                    true
+                );
+
+            },
+
+            errorMessage => {}
+
+        );
+
+
+        cameraRunning =
+            true;
+
+
+        const box =
+            document
+            .getElementById(
+                'scanMessage'
+            );
+
+
+        box.className =
+            'message info';
+
+
+        box.innerHTML =
+            '<p style="margin:0">📱 Cámara activa · Apunta al código de barras del alumno.</p>';
+
+
+        box.style.display =
+            'block';
+
+    }
+
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        document
+        .getElementById(
+            'cameraBox'
+        )
+        .style
+        .display =
+        'none';
+
+
+        document
+        .getElementById(
+            'stopCameraBtn'
+        )
+        .classList
+        .add(
+            'hidden'
+        );
+
+
+        document
+        .getElementById(
+            'physicalReaderBtn'
+        )
+        .classList
+        .add(
+            'active'
+        );
+
+
+        document
+        .getElementById(
+            'phoneReaderBtn'
+        )
+        .classList
+        .remove(
+            'active'
+        );
+
+
+        alert(
+            'No se pudo abrir la cámara.'
+        );
+
+    }
+
+}
+
+
+/*******************************************************
+ * DETENER CAMARA
+ *******************************************************/
 
 async function detenerCamara(){
-if(cameraScanner){
-try{
-if(cameraRunning)await cameraScanner.stop();
-await cameraScanner.clear();
-}catch(error){
-console.log(error);
+
+    if(
+        cameraScanner
+    ){
+
+        try{
+
+            if(
+                cameraRunning
+            ){
+
+                await cameraScanner.stop();
+
+            }
+
+
+            await cameraScanner.clear();
+
+        }
+
+        catch(error){
+
+            console.log(
+                error
+            );
+
+        }
+
+    }
+
+
+    cameraScanner =
+        null;
+
+
+    cameraRunning =
+        false;
+
+
+    cameraProcessing =
+        false;
+
+
+    const box =
+        document
+        .getElementById(
+            'cameraBox'
+        );
+
+
+    if(box){
+
+        box.style.display =
+        'none';
+
+    }
+
+
+    const stop =
+        document
+        .getElementById(
+            'stopCameraBtn'
+        );
+
+
+    if(stop){
+
+        stop.classList.add(
+            'hidden'
+        );
+
+    }
+
+
+    document
+    .getElementById(
+        'phoneReaderBtn'
+    )
+    .classList
+    .remove(
+        'active'
+    );
+
+
+    document
+    .getElementById(
+        'physicalReaderBtn'
+    )
+    .classList
+    .add(
+        'active'
+    );
+
 }
+
+
+/*******************************************************
+ * LECTOR FÍSICO
+ *******************************************************/
+
+document
+.getElementById(
+    'barcodeInput'
+)
+.addEventListener(
+    'keydown',
+    e => {
+
+        if(
+            e.key ===
+            'Enter'
+        ){
+
+            e.preventDefault();
+
+
+            const code =
+                e.target
+                .value
+                .trim();
+
+
+            e.target.value =
+                '';
+
+
+            if(
+                code
+            ){
+
+                scanConMateria(
+                    code,
+                    false
+                );
+
+            }
+
+        }
+
+    }
+);
+
+
+function scanConMateria(code, fromCamera=false){
+    scan(code, fromCamera);
 }
 
-cameraScanner=null;
-cameraRunning=false;
-cameraProcessing=false;
+function actualizarModoScanner(){
+    const materia = document.getElementById('scanMateria')?.value || 'GENERAL';
+    const info = document.getElementById('readerInfo');
 
-const box=document.getElementById('cameraBox');
-if(box)box.style.display='none';
+    if(!info) return;
 
-const stop=document.getElementById('stopCameraBtn');
-if(stop)stop.classList.add('hidden');
+    if(materia === 'GENERAL'){
+        info.textContent = 'Control general seleccionado.';
+        return;
+    }
 
-const phone=document.getElementById('phoneReaderBtn');
-if(phone)phone.classList.remove('active');
-
-const physical=document.getElementById('physicalReaderBtn');
-if(physical)physical.classList.add('active');
+    info.textContent =
+        'Materia seleccionada: ' +
+        nombreMateria(materia) +
+        ' · El siguiente escaneo se registrará en esta materia.';
 }
 
-document.getElementById('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const code=e.target.value.trim();e.target.value='';if(code)scan(code)}});
-function scan(code){
-api('scan',{code:code,reader:lectorActual},r=>{
-showScan(r);
-cargarDatos();
-if(!cameraRunning)setTimeout(()=>document.getElementById('barcodeInput').focus(),100);
-})
+/*******************************************************
+ * ESCANEAR
+ *******************************************************/
+
+function scan(
+    code,
+    fromCamera=false
+){
+
+    if(
+        scanLocked
+    ){
+
+        return;
+
+    }
+
+
+    scanLocked =
+        true;
+
+
+    cameraProcessing =
+        true;
+
+
+    api(
+
+        'scan',
+
+        {
+
+            code:
+            code,
+
+            reader:
+            lectorActual,
+
+            materia:
+            (document.getElementById('scanMateria')?.value || 'GENERAL')
+
+        },
+
+        r => {
+
+            showScan(
+                r
+            );
+
+
+            cargarDatos();
+
+
+            clearTimeout(
+                scanCooldownTimer
+            );
+
+
+            scanCooldownTimer =
+                setTimeout(
+                    () => {
+
+                        scanLocked =
+                            false;
+
+
+                        cameraProcessing =
+                            false;
+
+
+                        if(
+                            !fromCamera
+                        ){
+
+                            document
+                            .getElementById(
+                                'barcodeInput'
+                            )
+                            .value =
+                            '';
+
+
+                            document
+                            .getElementById(
+                                'barcodeInput'
+                            )
+                            .focus();
+
+                        }
+
+                    },
+                    5000
+                );
+
+        }
+
+    );
+
 }
-function showScan(r){const box=document.getElementById('scanMessage');box.className='message '+(r.tipo||'info');box.innerHTML='<h2>'+esc(r.mensaje||r.error||'Resultado')+'</h2><p style="margin-top:8px">'+esc(r.alumno||'')+(r.grupo?' · '+esc(r.grupo):'')+(r.hora?' · '+esc(r.hora):'')+(r.motivo?' · '+esc(r.motivo):'')+(r.tiempo?' · '+esc(r.tiempo):'')+(r.baño!=null?' · Baños hoy: '+r.baño:'')+(r.enfermeria!=null?' · Enfermería hoy: '+r.enfermeria:'')+'</p>';box.style.display='block';clearTimeout(window.msgTimer);window.msgTimer=setTimeout(()=>box.style.display='none',5000)}
-function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
-function groupName(g){return g==='TODOS'?'Todos':g.charAt(0)+'° '+g.charAt(1)}
-function setupGroups(containerId,current,fn){const c=document.getElementById(containerId);c.innerHTML='';['TODOS',...grupos].forEach(g=>{const b=document.createElement('button');b.textContent=groupName(g);if(g===current)b.className='active';b.onclick=()=>fn(g);c.appendChild(b)})}
-function countsFor(m){const s=(datos.salidas||[]).filter(r=>String(r['Matrícula'])===String(m));return{bath:s.filter(r=>r.Motivo==='Baño').length,nurse:s.filter(r=>r.Motivo==='Enfermería').length,out:s.some(r=>!r['Hora regreso'])}}
-function alertBadge(c){if(c.nurse>=4)return '<span class="badge red">ROJO</span>';if(c.bath>=3)return '<span class="badge yellow">AMARILLO</span>';return '<span class="badge normal">NORMAL</span>'}
-function renderStudents(){const search=(document.getElementById('studentSearch').value||'').toLowerCase();const list=(datos.alumnos||[]).filter(a=>(grupoStudents==='TODOS'||String(a.Grado).charAt(0)+String(a.Grupo)===grupoStudents)&&[a.Nombre,a.Matrícula,a.Código].join(' ').toLowerCase().includes(search));document.getElementById('studentsTable').innerHTML=list.map(a=>{const c=countsFor(a.Matrícula);return `<tr><td>${esc(a.Matrícula)}</td><td>${esc(a.Nombre)}</td><td>${esc(a.Grado)}</td><td>${esc(a.Grupo)}</td><td>${esc(a.Código)}</td><td><span class="badge ${c.bath>=3?'yellow':'normal'}">${c.bath}</span></td><td><span class="badge ${c.nurse>=4?'red':'normal'}">${c.nurse}</span></td><td>${alertBadge(c)} ${c.out?'<span class="badge red">FUERA</span>':''}</td><td><button class="btn light" onclick="openHistory('${esc(a.Matrícula)}')">Ver</button></td></tr>`}).join('')||'<tr><td colspan="9">No hay alumnos.</td></tr>';}
-function renderAttendance(){const list=(datos.asistencia||[]).filter(r=>grupoAttendance==='TODOS'||String(r.Grado).charAt(0)+String(r.Grupo)===grupoAttendance).slice().reverse();document.getElementById('attendanceTable').innerHTML=list.map(r=>`<tr><td>${esc(r.Fecha)}</td><td>${esc(r.Hora)}</td><td>${esc(r.Alumno)}</td><td>${esc(r.Grado)} ${esc(r.Grupo)}</td><td><span class="badge ${r.Estado==='Retardo'?'yellow':'green'}">${esc(r.Estado)}</span></td><td>${esc(r.Lector)}</td><td>${esc(r.Responsable)}</td></tr>`).join('')||'<tr><td colspan="7">No hay asistencias.</td></tr>';}
-function renderExits(){const list=(datos.salidas||[]).filter(r=>grupoExits==='TODOS'||String(r.Grado).charAt(0)+String(r.Grupo)===grupoExits).slice().reverse();document.getElementById('exitsTable').innerHTML=list.map(r=>{const c=countsFor(r['Matrícula']);return `<tr><td>${esc(r.Alumno)}</td><td>${esc(r.Grado)} ${esc(r.Grupo)}</td><td><span class="badge blue">${esc(r.Motivo)}</span></td><td>${esc(r['Hora salida'])}</td><td>${r['Hora regreso']?esc(r['Hora regreso']):'<span class="badge red">FUERA</span>'}</td><td>${esc(r['Tiempo fuera']||'-')}</td><td><span class="badge ${c.bath>=3?'yellow':'normal'}">${c.bath}</span></td><td><span class="badge ${c.nurse>=4?'red':'normal'}">${c.nurse}</span></td><td>${esc(r['Responsable salida'])}</td></tr>`}).join('')||'<tr><td colspan="9">No hay salidas.</td></tr>';}
-function renderReaders(){document.getElementById('readersTable').innerHTML=(datos.lectores||[]).map(r=>`<tr><td>${esc(r['ID Lector'])}</td><td>${esc(r['Responsable'])}</td><td>${esc(r['Ubicación'])}</td><td>${esc(r['Función'])}</td><td><span class="badge normal">${esc(r['Estado'])}</span></td></tr>`).join('')||'<tr><td colspan="5">No hay lectores.</td></tr>';const c=document.getElementById('readerButtons');c.innerHTML='';(datos.lectores||[]).filter(r=>String(r['Estado']).toUpperCase()==='ACTIVO').forEach(r=>{const b=document.createElement('button');b.textContent=(r['Función']==='ASISTENCIA'?'🏫 ':r['Función']==='BAÑO'?'🚻 ':'🏥 ')+r['ID Lector'];b.onclick=()=>setReader(r['ID Lector'],b);if(r['ID Lector']===lectorActual)b.classList.add('active');c.appendChild(b)});if(!(datos.lectores||[]).some(r=>r['ID Lector']===lectorActual)){const first=(datos.lectores||[]).find(r=>String(r['Estado']).toUpperCase()==='ACTIVO');if(first)lectorActual=first['ID Lector'];}}
-function addReader(){const params={id:document.getElementById('newReaderId').value.trim(),responsable:document.getElementById('newReaderResponsible').value.trim(),ubicacion:document.getElementById('newReaderLocation').value.trim(),funcion:document.getElementById('newReaderFunction').value};api('agregarLector',params,r=>{const b=document.getElementById('readerAddMessage');b.className='message '+(r.ok?'success':'error');b.textContent=r.mensaje||r.error;b.style.display='block';if(r.ok){['newReaderId','newReaderResponsible','newReaderLocation'].forEach(id=>document.getElementById(id).value='');cargarDatos()}})}
-function renderBarcodes(){const q=(document.getElementById('barcodeSearch').value||'').toLowerCase();const list=(datos.codigos||[]).filter(r=>[r['ID Registro'],r['Matrícula'],r['Nombre'],r['Código de barras']].join(' ').toLowerCase().includes(q));document.getElementById('barcodesTable').innerHTML=list.map(r=>`<tr><td>${esc(r['ID Registro'])}</td><td>${esc(r['Matrícula'])}</td><td>${esc(r['Nombre'])}</td><td>${esc(r['Grado'])}</td><td>${esc(r['Grupo'])}</td><td><b>${esc(r['Código de barras'])}</b></td><td>${esc(r['Estado'])}</td><td>${esc(r['Fecha generación'])}</td></tr>`).join('')||'<tr><td colspan="8">No hay códigos registrados.</td></tr>';}
-function openHistory(m){api('historialAlumno',{matricula:m},r=>{if(!r.ok){alert(r.mensaje);return}document.getElementById('modalTitle').textContent=r.alumno.nombre+' · '+r.alumno.matricula;document.getElementById('modalBody').innerHTML=`<div class="cards"><div class="card"><h3>BAÑOS</h3><strong>${r.resumen.baño}</strong></div><div class="card"><h3>ENFERMERÍA</h3><strong>${r.resumen.enfermeria}</strong></div><div class="card"><h3>TOTAL</h3><strong>${r.resumen.total}</strong></div><div class="card"><h3>MINUTOS</h3><strong>${r.resumen.minutos}</strong></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Destino</th><th>Salida</th><th>Regreso</th><th>Tiempo</th><th>Responsable</th></tr></thead><tbody>${r.salidas.slice().reverse().map(s=>`<tr><td>${esc(s.Fecha)}</td><td>${esc(s.Motivo)}</td><td>${esc(s['Hora salida'])}</td><td>${s['Hora regreso']?esc(s['Hora regreso']):'<span class="badge red">FUERA</span>'}</td><td>${esc(s['Tiempo fuera']||'-')}</td><td>${esc(s['Responsable salida'])}</td></tr>`).join('')||'<tr><td colspan="6">Sin salidas.</td></tr>'}</tbody></table></div>`;document.getElementById('modal').classList.add('show')})}
-function consultHistory(){const m=document.getElementById('historyMatricula').value.trim();if(m)openHistory(m)}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function renderDashboard(){const a=datos.alumnos||[],as=datos.asistencia||[],s=datos.salidas||[];document.getElementById('totalStudents').textContent=a.length;document.getElementById('presentCount').textContent=as.filter(r=>r.Estado==='Presente'||r.Estado==='PRUEBA').length;document.getElementById('lateCount').textContent=as.filter(r=>r.Estado==='Retardo').length;document.getElementById('bathCount').textContent=s.filter(r=>!r['Hora regreso']&&r.Motivo==='Baño').length;document.getElementById('nurseCount').textContent=s.filter(r=>!r['Hora regreso']&&r.Motivo==='Enfermería').length;document.getElementById('alertCount').textContent=a.filter(x=>{const c=countsFor(x.Matrícula);return c.bath>=3||c.nurse>=4}).length;const box=document.getElementById('groupDashboard');box.innerHTML=grupos.map(g=>{const aa=a.filter(x=>String(x.Grado).charAt(0)+String(x.Grupo)===g);const p=as.filter(x=>String(x.Grado).charAt(0)+String(x.Grupo)===g&&(x.Estado==='Presente'||x.Estado==='PRUEBA')).length;const r=as.filter(x=>String(x.Grado).charAt(0)+String(x.Grupo)===g&&x.Estado==='Retardo').length;return `<div class="group-card"><h2>${groupName(g)}</h2><div>👨‍🎓 Alumnos: <b>${aa.length}</b></div><div>🟢 Presentes: <b>${p}</b></div><div>🟡 Retardos: <b>${r}</b></div><div>🚻 Salidas: <b>${s.filter(x=>String(x.Grado).charAt(0)+String(x.Grupo)===g).length}</b></div></div>`}).join('');const mov=[];as.forEach(r=>mov.push({hora:r.Hora,alumno:r.Alumno,grupo:r.Grado+' '+r.Grupo,mov:r.Estado,lector:r.Lector,res:r.Responsable}));s.forEach(r=>mov.push({hora:r['Hora salida'],alumno:r.Alumno,grupo:r.Grado+' '+r.Grupo,mov:'Salida '+r.Motivo,lector:r['Lector salida'],res:r['Responsable salida']}));document.getElementById('dashboardTable').innerHTML=mov.slice(-15).reverse().map(x=>`<tr><td>${esc(x.hora)}</td><td>${esc(x.alumno)}</td><td>${esc(x.grupo)}</td><td>${esc(x.mov)}</td><td>${esc(x.lector)}</td><td>${esc(x.res)}</td></tr>`).join('')||'<tr><td colspan="6">Sin movimientos.</td></tr>'}
-function changeStudentGroup(g){grupoStudents=g;setupGroups('studentGroups',grupoStudents,changeStudentGroup);renderStudents()}
-function changeAttendanceGroup(g){grupoAttendance=g;setupGroups('attendanceGroups',grupoAttendance,changeAttendanceGroup);renderAttendance()}
-function changeExitGroup(g){grupoExits=g;setupGroups('exitGroups',grupoExits,changeExitGroup);renderExits()}
-function renderAll(){setupGroups('studentGroups',grupoStudents,changeStudentGroup);setupGroups('attendanceGroups',grupoAttendance,changeAttendanceGroup);setupGroups('exitGroups',grupoExits,changeExitGroup);renderStudents();renderAttendance();renderExits();renderReaders();renderBarcodes();renderDashboard();}
+
+
+/*******************************************************
+ * RESULTADO ESCANEO
+ *******************************************************/
+
+function showScan(
+    r
+){
+
+    const box =
+        document
+        .getElementById(
+            'scanMessage'
+        );
+
+
+    box.className =
+        'message scan-animate '
+        +
+        (
+            r.tipo ||
+            'info'
+        );
+
+
+    const resultado =
+        esc(
+            r.mensaje ||
+            r.error ||
+            'Resultado'
+        );
+
+
+    const detalles =
+        esc(
+            r.alumno ||
+            ''
+        )
+        +
+        (
+            r.grupo
+            ?
+            ' · '+
+            esc(
+                r.grupo
+            )
+            :
+            ''
+        )
+        +
+        (
+            r.hora
+            ?
+            ' · '+
+            esc(
+                r.hora
+            )
+            :
+            ''
+        )
+        +
+        (
+            r.motivo
+            ?
+            ' · '+
+            esc(
+                r.motivo
+            )
+            :
+            ''
+        );
+
+
+    box.innerHTML =
+        '<div style="font-size:34px;margin-bottom:4px">✓</div>'
+        +
+        '<h2 style="margin:0">'
+        +
+        resultado
+        +
+        '</h2>'
+        +
+        '<p style="margin-top:8px">'
+        +
+        detalles
+        +
+        '</p>'
+        +
+        '<div class="scan-lock">'
+        +
+        '<span class="scan-lock-dot"></span>'
+        +
+        '<span id="scanCountdown">Listo en 5 segundos</span>'
+        +
+        '</div>';
+
+
+    box.style.display =
+        'block';
+
+
+    let restante =
+        5;
+
+
+    clearInterval(
+        window.scanCountdownTimer
+    );
+
+
+    window.scanCountdownTimer =
+        setInterval(
+            () => {
+
+                restante--;
+
+
+                const counter =
+                    document
+                    .getElementById(
+                        'scanCountdown'
+                    );
+
+
+                if(
+                    counter
+                ){
+
+                    counter.textContent =
+                        restante > 0
+                        ?
+                        'Siguiente escaneo en '
+                        +
+                        restante
+                        +
+                        ' segundos'
+                        :
+                        '✓ Lector listo para el siguiente alumno';
+
+                }
+
+
+                if(
+                    restante <= 0
+                ){
+
+                    clearInterval(
+                        window.scanCountdownTimer
+                    );
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+/*******************************************************
+ * ESCAPE HTML
+ *******************************************************/
+
+function esc(v){
+
+    return String(
+        v ??
+        ''
+    )
+    .replace(
+        /&/g,
+        '&amp;'
+    )
+    .replace(
+        /</g,
+        '&lt;'
+    )
+    .replace(
+        />/g,
+        '&gt;'
+    )
+    .replace(
+        /"/g,
+        '&quot;'
+    )
+    .replace(
+        /'/g,
+        '&#039;'
+    );
+
+}
+
+
+/*******************************************************
+ * GRUPOS
+ *******************************************************/
+
+function groupName(g){
+
+    return g ===
+        'TODOS'
+        ?
+        'Todos'
+        :
+        g.charAt(0)
+        +
+        '° '
+        +
+        g.charAt(1);
+
+}
+
+
+function setupGroups(
+    containerId,
+    current,
+    fn
+){
+
+    const c =
+        document
+        .getElementById(
+            containerId
+        );
+
+
+    if(!c){
+        return;
+    }
+
+
+    c.innerHTML =
+        '';
+
+
+    [
+        'TODOS',
+        ...grupos
+    ]
+    .forEach(
+        g => {
+
+            const b =
+                document
+                .createElement(
+                    'button'
+                );
+
+
+            b.textContent =
+                groupName(
+                    g
+                );
+
+
+            if(
+                g ===
+                current
+            ){
+
+                b.className =
+                    'active';
+
+            }
+
+
+            b.onclick =
+                () =>
+                fn(g);
+
+
+            c.appendChild(
+                b
+            );
+
+        }
+    );
+
+    const lectorExiste =
+        (datos.lectores || []).some(
+            r => String(r['ID Lector'] || r.ID || '') === String(lectorActual) &&
+                 String(r['Estado'] || '').toUpperCase() === 'ACTIVO'
+        );
+
+    if(!lectorExiste){
+        const primero =
+            (datos.lectores || []).find(
+                r => String(r['Estado'] || '').toUpperCase() === 'ACTIVO'
+            );
+
+        if(primero){
+            lectorActual = String(primero['ID Lector'] || primero.ID || '');
+            const boton = Array.from(
+                document.querySelectorAll('#readerButtons button')
+            ).find(
+                b => b.textContent.includes(lectorActual)
+            );
+
+            setReader(lectorActual, boton);
+        }
+    }
+
+}
+
+
+/*******************************************************
+ * ALUMNOS
+ *******************************************************/
+
+function fechaLocalTexto(fecha = new Date()){
+    const d = new Date(fecha);
+    return d.getFullYear() + '-' +
+        String(d.getMonth()+1).padStart(2,'0') + '-' +
+        String(d.getDate()).padStart(2,'0');
+}
+
+function esHoy(fecha){
+    if(!fecha) return false;
+    const d = new Date(fecha);
+    return !isNaN(d.getTime()) && fechaLocalTexto(d) === fechaLocalTexto();
+}
+
+function countsFor(m){
+    const s = (datos.salidas || []).filter(r =>
+        String(r['Matrícula'] || '') === String(m) &&
+        esHoy(r.Fecha || r.FECHA)
+    );
+
+    return {
+        bath: s.filter(r => String(r.Motivo || '').toUpperCase() === 'BAÑO').length,
+        nurse: s.filter(r => String(r.Motivo || '').toUpperCase() === 'ENFERMERÍA').length,
+        out: s.some(r => !r['Hora regreso'] && !r.HORA_REGRESO)
+    };
+}
+
+
+/*******************************************************
+ * RENDER ALUMNOS
+ *******************************************************/
+
+function renderStudents(){
+    const search = (document.getElementById('studentSearch')?.value || '').toLowerCase().trim();
+
+    const list = (datos.alumnos || [])
+        .filter(a =>
+            (grupoStudents === 'TODOS' ||
+            String(a.Grado).charAt(0) + String(a.Grupo) === grupoStudents) &&
+            [a.Nombre,a.Matrícula,a.Código].join(' ').toLowerCase().includes(search)
+        )
+        .sort((a,b) => String(a.Nombre || '').localeCompare(String(b.Nombre || ''),'es',{sensitivity:'base'}));
+
+    const tbody = document.getElementById('studentsTable');
+    if(!tbody) return;
+
+    tbody.innerHTML = list.map((a,index) => {
+        const c = countsFor(a.Matrícula);
+
+        return `<tr>
+            <td>${index + 1}</td>
+            <td><b>${esc(a.Nombre)}</b></td>
+            <td><span class="today-badge">${esc(a.Grado)}${esc(a.Grupo)}</span></td>
+            <td>${esc(a.Matrícula)}</td>
+            <td><b>${c.bath}</b></td>
+            <td><b>${c.nurse}</b></td>
+            <td>
+                ${alertBadge(c)}
+                ${c.out ? '<span class="badge red">FUERA</span>' : '<span class="badge normal">EN CLASE</span>'}
+            </td>
+            <td>
+                <button class="btn light" onclick="openHistory('${esc(a.Matrícula)}')">Ver</button>
+            </td>
+        </tr>`;
+    }).join('') || '<tr><td colspan="8">No hay alumnos que coincidan con la búsqueda.</td></tr>';
+
+    const shown = document.getElementById('studentsShownCount');
+    const baths = document.getElementById('studentsBathCount');
+    const nurse = document.getElementById('studentsNurseCount');
+    const out = document.getElementById('studentsOutCount');
+
+    if(shown) shown.textContent = list.length;
+    if(baths) baths.textContent = list.reduce((n,a) => n + countsFor(a.Matrícula).bath, 0);
+    if(nurse) nurse.textContent = list.reduce((n,a) => n + countsFor(a.Matrícula).nurse, 0);
+    if(out) out.textContent = list.filter(a => countsFor(a.Matrícula).out).length;
+
+    actualizarFechaLista();
+}
+
+function actualizarFechaLista(){
+    const texto = new Date().toLocaleDateString('es-MX',{
+        weekday:'long',
+        day:'2-digit',
+        month:'long',
+        year:'numeric'
+    });
+
+    const label = document.getElementById('studentsTodayLabel');
+    const full = document.getElementById('studentsTodayFull');
+
+    if(label) label.textContent = texto;
+    if(full) full.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function actualizarListaHoy(){
+    actualizarFechaLista();
+    cargarDatos();
+
+    if(typeof actualizarResumenGrupos === 'function'){
+        actualizarResumenGrupos();
+    }
+}
+
+
+/*******************************************************
+ * ASISTENCIA GENERAL
+ *******************************************************/
+
+
+/*******************************************************
+ * HISTORIAL DE ASISTENCIAS
+ *******************************************************/
+
+let historialTodasLasFechas = false;
+
+function fechaHoyInput(){
+    const d = new Date();
+
+    return d.getFullYear() + '-' +
+        String(d.getMonth()+1).padStart(2,'0') + '-' +
+        String(d.getDate()).padStart(2,'0');
+}
+
+function prepararHistorialAsistencia(){
+    const input = document.getElementById('historyDate');
+
+    if(input && !input.value){
+        input.value = fechaHoyInput();
+    }
+
+    renderAttendanceHistory();
+}
+
+function historialHoy(){
+    historialTodasLasFechas = false;
+
+    const input = document.getElementById('historyDate');
+
+    if(input){
+        input.value = fechaHoyInput();
+    }
+
+    renderAttendanceHistory();
+}
+
+function mostrarTodasLasFechas(){
+    historialTodasLasFechas = true;
+
+    const input = document.getElementById('historyDate');
+
+    if(input){
+        input.value = '';
+    }
+
+    renderAttendanceHistory();
+}
+
+function actualizarHistorialAsistencia(){
+    cargarDatos();
+
+    setTimeout(() => {
+        renderAttendanceHistory();
+    }, 300);
+}
+
+function normalizarFechaHistorial(valor){
+    if(!valor) return '';
+
+    const s = String(valor);
+
+    /*
+     * Apps Script puede entregar:
+     * 2026-08-24 06:52:10
+     * o 2026-08-24
+     */
+    return s.substring(0,10);
+}
+
+function normalizarMateriaHistorial(valor){
+    return String(valor || '')
+        .trim()
+        .toUpperCase();
+}
+
+function renderAttendanceHistory(){
+
+    const body =
+        document.getElementById(
+            'attendanceHistoryBody'
+        );
+
+    if(!body) return;
+
+    const date =
+        document.getElementById(
+            'historyDate'
+        )?.value || '';
+
+    const group =
+        document.getElementById(
+            'historyGroup'
+        )?.value || 'TODOS';
+
+    const materia =
+        document.getElementById(
+            'historyMateria'
+        )?.value || 'TODAS';
+
+    const search =
+        (
+            document.getElementById(
+                'historySearch'
+            )?.value || ''
+        )
+        .toLowerCase()
+        .trim();
+
+    let list =
+        (datos.asistencia || [])
+        .filter(r => {
+
+            const fecha =
+                normalizarFechaHistorial(
+                    r.Fecha || r.FECHA
+                );
+
+            const grupoRegistro =
+                String(r.Grado || '')
+                .charAt(0)
+                +
+                String(r.Grupo || '');
+
+            const materiaRegistro =
+                normalizarMateriaHistorial(
+                    r.Materia
+                );
+
+            const texto =
+                [
+                    r.Alumno,
+                    r.Matrícula,
+                    r.Código
+                ]
+                .join(' ')
+                .toLowerCase();
+
+            const coincideFecha =
+                historialTodasLasFechas ||
+                !date ||
+                fecha === date;
+
+            const coincideGrupo =
+                group === 'TODOS' ||
+                grupoRegistro === group;
+
+            const coincideMateria =
+                materia === 'TODAS' ||
+                materiaRegistro === materia;
+
+            const coincideBusqueda =
+                !search ||
+                texto.includes(search);
+
+            return (
+                coincideFecha &&
+                coincideGrupo &&
+                coincideMateria &&
+                coincideBusqueda
+            );
+        })
+        .slice()
+        .sort((a,b) => {
+
+            const fa =
+                String(a.Fecha || '');
+
+            const fb =
+                String(b.Fecha || '');
+
+            return fb.localeCompare(fa);
+        });
+
+    body.innerHTML =
+        list.map(r => {
+
+            const estado =
+                String(r.Estado || '')
+                .toUpperCase();
+
+            let clase = 'yellow';
+
+            if(
+                estado.includes('PRESENTE')
+            ){
+                clase = 'normal';
+            }
+
+            if(
+                estado.includes('FALTA')
+            ){
+                clase = 'red';
+            }
+
+            return `
+                <tr>
+                    <td>
+                        ${esc(
+                            normalizarFechaHistorial(
+                                r.Fecha || r.FECHA
+                            )
+                        )}
+                    </td>
+
+                    <td>
+                        ${esc(r.Hora || '')}
+                    </td>
+
+                    <td>
+                        <b>${esc(r.Alumno || '')}</b>
+                    </td>
+
+                    <td>
+                        <span class="badge blue">
+                            ${esc(r.Grado || '')}${esc(r.Grupo || '')}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${esc(r.Matrícula || '')}
+                    </td>
+
+                    <td>
+                        ${esc(r.Materia || 'GENERAL')}
+                    </td>
+
+                    <td>
+                        <span class="badge ${clase}">
+                            ${esc(r.Estado || '')}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${esc(r.Lector || '')}
+                    </td>
+                </tr>
+            `;
+        })
+        .join('')
+        ||
+        `
+            <tr>
+                <td colspan="8" style="text-align:center;padding:25px">
+                    No hay asistencias para los filtros seleccionados.
+                </td>
+            </tr>
+        `;
+
+    const presentes =
+        list.filter(r =>
+            String(r.Estado || '')
+            .toUpperCase()
+            .includes('PRESENTE')
+        ).length;
+
+    const retardos =
+        list.filter(r =>
+            String(r.Estado || '')
+            .toUpperCase()
+            .includes('RETARDO')
+        ).length;
+
+    const faltas =
+        list.filter(r =>
+            String(r.Estado || '')
+            .toUpperCase()
+            .includes('FALTA')
+        ).length;
+
+    const summary =
+        document.getElementById(
+            'attendanceHistorySummary'
+        );
+
+    if(summary){
+
+        summary.innerHTML = `
+            <div class="history-summary-card">
+                <span>Registros</span>
+                <strong>${list.length}</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Presentes</span>
+                <strong>${presentes}</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Retardos</span>
+                <strong>${retardos}</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Faltas</span>
+                <strong>${faltas}</strong>
+            </div>
+        `;
+    }
+}
+
+function renderAttendance(){
+
+    const list =
+        (
+            datos.asistencia ||
+            []
+        )
+        .filter(
+            r =>
+
+            grupoAttendance ===
+            'TODOS'
+
+            ||
+
+            String(
+                r.Grado
+            ).charAt(0)
+            +
+            String(
+                r.Grupo
+            )
+            ===
+            grupoAttendance
+
+        )
+        .slice()
+        .reverse();
+
+
+    document
+    .getElementById(
+        'attendanceTable'
+    )
+    .innerHTML =
+
+    list
+    .map(
+        r => `
+
+        <tr>
+
+            <td>
+                ${esc(r.Fecha)}
+            </td>
+
+            <td>
+                ${esc(r.Hora)}
+            </td>
+
+            <td>
+                ${esc(r.Alumno)}
+            </td>
+
+            <td>
+                ${esc(r.Grado)}
+                ${esc(r.Grupo)}
+            </td>
+
+            <td>
+                <span class="badge yellow">
+                    ${esc(r.Estado)}
+                </span>
+            </td>
+
+            <td>
+                ${esc(r.Lector)}
+            </td>
+
+            <td>
+                ${esc(r.Responsable)}
+            </td>
+
+        </tr>
+
+        `
+    )
+    .join('')
+
+    ||
+
+    '<tr><td colspan="7">No hay asistencias.</td></tr>';
+
+}
+
+
+/*******************************************************
+ * MATERIAS
+ *******************************************************/
+
+function nombreMateria(id){
+    const m = materias.find(x => x.id === id);
+    return m ? m.nombre : id;
+}
+
+function seleccionarMateriaMenu(id, btn){
+    materiaActual = id;
+
+    document
+        .querySelectorAll('aside button')
+        .forEach(b => b.classList.remove('active'));
+
+    if(btn){
+        btn.classList.add('active');
+    }
+
+    showSection('materias', btn || document.querySelector('aside button'));
+
+    renderMateriasTabs();
+    renderMateriasGroups();
+    renderMateria();
+}
+
+function cambiarMateria(id){
+    materiaActual = id;
+    renderMateriasTabs();
+    renderMateriasGroups();
+    renderMateria();
+}
+
+function cambiarGrupoMateria(grupo){
+    grupoMateria = grupo;
+    renderMateriasGroups();
+    renderMateria();
+}
+
+function renderMateriasTabs(){
+    const cont = document.getElementById('materiasTabs');
+    if(!cont) return;
+
+    cont.innerHTML = '';
+
+    materias.forEach(m => {
+        const b = document.createElement('button');
+        b.textContent = m.nombre;
+
+        if(m.id === materiaActual){
+            b.classList.add('active');
+        }
+
+        b.onclick = () => cambiarMateria(m.id);
+        cont.appendChild(b);
+    });
+}
+
+function renderMateriasGroups(){
+    const cont = document.getElementById('materiasGroups');
+    if(!cont) return;
+
+    cont.innerHTML = '';
+
+    grupos.forEach(g => {
+        const b = document.createElement('button');
+        b.textContent = groupName(g);
+
+        if(g === grupoMateria){
+            b.classList.add('active');
+        }
+
+        b.onclick = () => cambiarGrupoMateria(g);
+        cont.appendChild(b);
+    });
+}
+
+function alumnosMateria(){
+    return (datos.alumnos || []).filter(alumno => {
+        const grupo =
+            String(alumno.Grado || '').charAt(0) +
+            String(alumno.Grupo || '');
+
+        return grupo === grupoMateria;
+    });
+}
+
+function materiaDeRegistro(registro){
+    return String(
+        registro.MATERIA ||
+        registro.Materia ||
+        registro.materia ||
+        ''
+    ).toUpperCase();
+}
+
+function registroEsMateria(registro){
+    const materiaRegistro = materiaDeRegistro(registro);
+
+    /*
+     * Los registros nuevos deben traer MATERIA.
+     * No se mezclan materias: si no hay materia,
+     * no se muestra dentro del control por materias.
+     */
+    return materiaRegistro === String(materiaActual).toUpperCase();
+}
+
+function actualizarEncabezadosDiasMateria(){
+    const anio = Number(
+        document.getElementById('materiaAnio')?.value ||
+        new Date().getFullYear()
+    );
+
+    const mes = Number(
+        document.getElementById('materiaMes')?.value ??
+        new Date().getMonth()
+    );
+
+    const nombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+    for(let dia = 1; dia <= 31; dia++){
+        const th = document.getElementById('matDia' + dia);
+        if(!th) continue;
+
+        const fecha = new Date(anio, mes, dia);
+
+        if(fecha.getMonth() !== mes){
+            th.textContent = '';
+            th.style.background = '#f1f5f9';
+        }else{
+            th.textContent = dia + ' ' + nombres[fecha.getDay()];
+            th.style.background = '';
+        }
+    }
+}
+
+function buscarAsistenciaMateria(alumno, anio, mes, dia){
+    const matricula = String(alumno.Matrícula || '');
+
+    return (datos.asistencia || []).find(registro => {
+        const id = String(
+            registro.Matrícula ||
+            registro['ID_ALUMNO'] ||
+            ''
+        );
+
+        if(id !== matricula) return false;
+        if(!registroEsMateria(registro)) return false;
+
+        const fecha = registro.Fecha || registro.FECHA || '';
+        if(!fecha) return false;
+
+        const fechaObj = new Date(fecha);
+
+        return (
+            fechaObj.getFullYear() === anio &&
+            fechaObj.getMonth() === mes &&
+            fechaObj.getDate() === dia
+        );
+    });
+}
+
+function renderMateriaAsistencia(){
+    const tbody = document.getElementById('materiaAsistenciaTable');
+    if(!tbody) return;
+
+    tbody.innerHTML = '';
+
+    const alumnos = alumnosMateria();
+
+    const anio = Number(
+        document.getElementById('materiaAnio')?.value ||
+        new Date().getFullYear()
+    );
+
+    const mes = Number(
+        document.getElementById('materiaMes')?.value ??
+        new Date().getMonth()
+    );
+
+    const titulo = document.getElementById('materiaAsistenciaTitulo');
+    if(titulo){
+        titulo.textContent =
+            '📅 Asistencia mensual · ' +
+            nombreMateria(materiaActual) +
+            ' · ' +
+            groupName(grupoMateria);
+    }
+
+    alumnos.forEach(alumno => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+            <td>${esc(alumno.Nombre)}</td>
+            <td>${esc(alumno.Matrícula)}</td>
+        `;
+
+        for(let dia = 1; dia <= 31; dia++){
+            const td = document.createElement('td');
+
+            const registro = buscarAsistenciaMateria(
+                alumno,
+                anio,
+                mes,
+                dia
+            );
+
+            if(registro){
+                const estado = String(
+                    registro.Estado || ''
+                ).toUpperCase();
+
+                if(estado.includes('RETARDO')){
+                    td.textContent = 'R';
+                    td.className = 'asistencia-r';
+                }else if(
+                    estado.includes('PRESENTE') ||
+                    estado.includes('PRUEBA')
+                ){
+                    td.textContent = 'P';
+                    td.className = 'asistencia-p';
+                }else{
+                    td.textContent = 'F';
+                    td.className = 'asistencia-f';
+                }
+            }
+
+            tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+    });
+
+    if(alumnos.length === 0){
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="33">
+                    No hay alumnos en ${groupName(grupoMateria)}.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function renderMateriaSalidas(){
+    const tbody = document.getElementById('materiaSalidasTable');
+    if(!tbody) return;
+
+    tbody.innerHTML = '';
+
+    const anio = Number(
+        document.getElementById('materiaSalidasAnio')?.value ||
+        new Date().getFullYear()
+    );
+
+    const mes = Number(
+        document.getElementById('materiaSalidasMes')?.value ??
+        new Date().getMonth()
+    );
+
+    const titulo = document.getElementById('materiaSalidasTitulo');
+    if(titulo){
+        titulo.textContent =
+            '🚪 Salidas · ' +
+            nombreMateria(materiaActual) +
+            ' · ' +
+            groupName(grupoMateria);
+    }
+
+    const salidas = (datos.salidas || [])
+        .filter(salida => {
+            const grupo =
+                String(salida.Grado || '').charAt(0) +
+                String(salida.Grupo || '');
+
+            if(grupo !== grupoMateria) return false;
+
+            const materiaRegistro = materiaDeRegistro(salida);
+
+            if(materiaRegistro !== String(materiaActual).toUpperCase()){
+                return false;
+            }
+
+            const fecha = salida.Fecha || salida.FECHA || '';
+            if(!fecha) return false;
+
+            const fechaObj = new Date(fecha);
+
+            return (
+                fechaObj.getFullYear() === anio &&
+                fechaObj.getMonth() === mes
+            );
+        })
+        .slice()
+        .reverse();
+
+    salidas.forEach(salida => {
+        const tr = document.createElement('tr');
+
+        const fecha = salida.Fecha || salida.FECHA || '';
+        const fechaObj = new Date(fecha);
+
+        const diaSemana = isNaN(fechaObj.getTime())
+            ? ''
+            : fechaObj.toLocaleDateString(
+                'es-MX',
+                {weekday:'long'}
+            );
+
+        tr.innerHTML = `
+            <td>${esc(fecha)}</td>
+            <td>${esc(diaSemana)}</td>
+            <td>${esc(
+                salida['Hora salida'] ||
+                salida.HORA_SALIDA ||
+                ''
+            )}</td>
+            <td>${esc(
+                salida['Hora regreso'] ||
+                salida.HORA_REGRESO ||
+                ''
+            )}</td>
+            <td>${esc(
+                salida.Alumno ||
+                salida.NOMBRE ||
+                ''
+            )}</td>
+            <td>${esc(
+                salida['Matrícula'] ||
+                salida.ID_ALUMNO ||
+                ''
+            )}</td>
+            <td>${esc(
+                salida.Lector ||
+                salida.LECTOR_SALIDA ||
+                ''
+            )}</td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+
+    if(salidas.length === 0){
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    No hay salidas registradas para
+                    ${nombreMateria(materiaActual)} ·
+                    ${groupName(grupoMateria)}.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function renderMateria(){
+    actualizarEncabezadosDiasMateria();
+    renderMateriaAsistencia();
+    renderMateriaSalidas();
+}
+
+function mostrarMateriaApartado(apartado){
+    const asistencia = document.getElementById('materiaAsistencia');
+    const salidas = document.getElementById('materiaSalidas');
+    const btnA = document.getElementById('materiaAsistenciaBtn');
+    const btnS = document.getElementById('materiaSalidasBtn');
+
+    if(apartado === 'asistencia'){
+        asistencia.classList.remove('hidden');
+        salidas.classList.add('hidden');
+        btnA.classList.add('active');
+        btnS.classList.remove('active');
+        renderMateriaAsistencia();
+    }else{
+        asistencia.classList.add('hidden');
+        salidas.classList.remove('hidden');
+        btnA.classList.remove('active');
+        btnS.classList.add('active');
+        renderMateriaSalidas();
+    }
+}
+
+function inicializarFiltrosMaterias(){
+    const ahora = new Date();
+    const anioActual = ahora.getFullYear();
+    const anios = [
+        anioActual - 1,
+        anioActual,
+        anioActual + 1
+    ];
+
+    [
+        'materiaAnio',
+        'materiaSalidasAnio'
+    ].forEach(id => {
+        const select = document.getElementById(id);
+
+        if(!select || select.options.length) return;
+
+        anios.forEach(anio => {
+            const option = document.createElement('option');
+
+            option.value = String(anio);
+            option.textContent = String(anio);
+
+            if(anio === anioActual){
+                option.selected = true;
+            }
+
+            select.appendChild(option);
+        });
+    });
+
+    const mes = String(ahora.getMonth());
+
+    const a = document.getElementById('materiaMes');
+    const s = document.getElementById('materiaSalidasMes');
+
+    if(a) a.value = mes;
+    if(s) s.value = mes;
+}
+
+/*******************************************************
+ * COMPATIBILIDAD
+ * Conserva las funciones anteriores por si existe
+ * algún botón o referencia guardada en el navegador.
+ *******************************************************/
+
+function cambiarGrupoProgramacion(grupo){
+    grupoMateria = grupo;
+    renderMateriasGroups();
+    renderMateria();
+}
+
+function renderProgramacionGrupos(){
+    renderMateriasGroups();
+}
+
+function renderProgramacion(){
+    renderMateria();
+}
+
+function renderProgramacionAsistencia(){
+    renderMateriaAsistencia();
+}
+
+function renderProgramacionSalidas(){
+    renderMateriaSalidas();
+}
+
+function mostrarProgramacionApartado(apartado){
+    mostrarMateriaApartado(apartado);
+}
+
+/*******************************************************
+ * SALIDAS GENERALES
+ *******************************************************/
+
+function renderExits(){
+
+    const list =
+        (
+            datos.salidas ||
+            []
+        )
+        .filter(
+            r =>
+
+            grupoExits ===
+            'TODOS'
+
+            ||
+
+            String(
+                r.Grado
+            ).charAt(0)
+            +
+            String(
+                r.Grupo
+            )
+            ===
+            grupoExits
+
+        )
+        .slice()
+        .reverse();
+
+
+    document
+    .getElementById(
+        'exitsTable'
+    )
+    .innerHTML =
+
+    list
+    .map(
+        r => {
+
+            const c =
+                countsFor(
+                    r['Matrícula']
+                );
+
+
+            return `
+
+            <tr>
+
+                <td>
+                    ${esc(r.Alumno)}
+                </td>
+
+                <td>
+                    ${esc(r.Grado)}
+                    ${esc(r.Grupo)}
+                </td>
+
+                <td>
+                    <span class="badge blue">
+                        ${esc(r.Motivo)}
+                    </span>
+                </td>
+
+                <td>
+                    ${esc(
+                        r['Hora salida']
+                    )}
+                </td>
+
+                <td>
+                    ${
+                        r['Hora regreso']
+                        ?
+                        esc(
+                            r['Hora regreso']
+                        )
+                        :
+                        '<span class="badge red">FUERA</span>'
+                    }
+                </td>
+
+                <td>
+                    ${esc(
+                        r['Tiempo fuera']
+                        ||
+                        '-'
+                    )}
+                </td>
+
+                <td>
+                    ${c.bath}
+                </td>
+
+                <td>
+                    ${c.nurse}
+                </td>
+
+                <td>
+                    ${esc(
+                        r['Responsable salida']
+                    )}
+                </td>
+
+            </tr>
+
+            `;
+
+        }
+    )
+    .join('')
+
+    ||
+
+    '<tr><td colspan="9">No hay salidas.</td></tr>';
+
+}
+
+
+/*******************************************************
+ * LECTORES
+ *******************************************************/
+
+function renderReaders(){
+
+    document
+    .getElementById(
+        'readersTable'
+    )
+    .innerHTML =
+
+    (
+        datos.lectores ||
+        []
+    )
+    .map(
+        r => `
+
+        <tr>
+
+            <td>
+                ${esc(
+                    r['ID Lector']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Responsable']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Ubicación']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Función']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Materia'] || 'GENERAL'
+                )}
+            </td>
+
+            <td>
+                <span class="badge normal">
+                    ${esc(
+                        r['Estado']
+                    )}
+                </span>
+            </td>
+
+        </tr>
+
+        `
+    )
+    .join('')
+
+    ||
+
+    '<tr><td colspan="6">No hay lectores.</td></tr>';
+
+
+    const c =
+        document
+        .getElementById(
+            'readerButtons'
+        );
+
+
+    c.innerHTML =
+        '';
+
+
+    (
+        datos.lectores ||
+        []
+    )
+    .filter(
+        r =>
+        String(
+            r['Estado']
+        )
+        .toUpperCase()
+        ===
+        'ACTIVO'
+    )
+    .forEach(
+        r => {
+
+            const b =
+                document
+                .createElement(
+                    'button'
+                );
+
+
+            const funcion = String(r['Función'] || '').toUpperCase();
+            const materia = String(r['Materia'] || '').toUpperCase();
+            const icono =
+                funcion === 'ASISTENCIA' ? '🏫 ' :
+                funcion === 'SALIDA' || funcion === 'BAÑO' ? '🚪 ' :
+                funcion === 'ENFERMERIA' || funcion === 'ENFERMERÍA' ? '🏥 ' :
+                funcion === 'PROGRAMACION_ASISTENCIA' ? '💻📅 ' :
+                funcion === 'PROGRAMACION_SALIDA' ? '💻🚪 ' : '🖥️ ';
+
+            b.textContent =
+                icono +
+                (materia ? nombreMateria(materia) + ' · ' : '') +
+                funcion +
+                ' · ' +
+                r['ID Lector'];
+
+
+            b.onclick =
+                () =>
+                setReader(
+                    r['ID Lector'],
+                    b
+                );
+
+
+            if(
+                r['ID Lector']
+                ===
+                lectorActual
+            ){
+
+                b.classList.add(
+                    'active'
+                );
+
+            }
+
+
+            c.appendChild(
+                b
+            );
+
+        }
+    );
+
+}
+
+
+/*******************************************************
+ * AGREGAR LECTOR
+ *******************************************************/
+
+function addReader(){
+
+    const params = {
+
+        id:
+        document
+        .getElementById(
+            'newReaderId'
+        )
+        .value
+        .trim(),
+
+        responsable:
+        document
+        .getElementById(
+            'newReaderResponsible'
+        )
+        .value
+        .trim(),
+
+        ubicacion:
+        document
+        .getElementById(
+            'newReaderLocation'
+        )
+        .value
+        .trim(),
+
+        funcion:
+        document
+        .getElementById(
+            'newReaderFunction'
+        )
+        .value,
+
+        materia:
+        document
+        .getElementById(
+            'newReaderMateria'
+        )
+        .value
+
+    };
+
+
+    api(
+        'agregarLector',
+        params,
+        r => {
+
+            const b =
+                document
+                .getElementById(
+                    'readerAddMessage'
+                );
+
+
+            b.className =
+                'message '
+                +
+                (
+                    r.ok
+                    ?
+                    'success'
+                    :
+                    'error'
+                );
+
+
+            b.textContent =
+                r.mensaje ||
+                r.error;
+
+
+            b.style.display =
+                'block';
+
+
+            if(
+                r.ok
+            ){
+
+                [
+                    'newReaderId',
+                    'newReaderResponsible',
+                    'newReaderLocation'
+                ]
+                .forEach(
+                    id =>
+                    document
+                    .getElementById(
+                        id
+                    )
+                    .value =
+                    ''
+                );
+
+                const materiaNuevo = document.getElementById('newReaderMateria');
+                if(materiaNuevo) materiaNuevo.value = '';
+
+
+                cargarDatos();
+
+            }
+
+        }
+    );
+
+}
+
+
+/*******************************************************
+ * CODIGOS
+ *******************************************************/
+
+function renderBarcodes(){
+
+    const q =
+        (
+            document
+            .getElementById(
+                'barcodeSearch'
+            )
+            .value ||
+            ''
+        )
+        .toLowerCase();
+
+
+    const list =
+        (
+            datos.codigos ||
+            []
+        )
+        .filter(
+            r =>
+            [
+                r['ID Registro'],
+                r['Matrícula'],
+                r['Nombre'],
+                r['Código de barras']
+            ]
+            .join(' ')
+            .toLowerCase()
+            .includes(q)
+        );
+
+
+    document
+    .getElementById(
+        'barcodesTable'
+    )
+    .innerHTML =
+
+    list
+    .map(
+        r => `
+
+        <tr>
+
+            <td>
+                ${esc(
+                    r['ID Registro']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Matrícula']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Nombre']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Grado']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Grupo']
+                )}
+            </td>
+
+            <td>
+                <b>
+                    ${esc(
+                        r['Código de barras']
+                    )}
+                </b>
+            </td>
+
+            <td>
+                ${esc(
+                    r['Estado']
+                )}
+            </td>
+
+            <td>
+                ${esc(
+                    r['Fecha generación']
+                )}
+            </td>
+
+        </tr>
+
+        `
+    )
+    .join('')
+
+    ||
+
+    '<tr><td colspan="8">No hay códigos registrados.</td></tr>';
+
+}
+
+
+/*******************************************************
+ * HISTORIAL
+ *******************************************************/
+
+function openHistory(
+    m
+){
+
+    api(
+        'historialAlumno',
+        {
+            matricula:m
+        },
+        r => {
+
+            if(
+                !r.ok
+            ){
+
+                alert(
+                    r.mensaje
+                );
+
+                return;
+
+            }
+
+
+            document
+            .getElementById(
+                'modalTitle'
+            )
+            .textContent =
+                r.alumno.nombre
+                +
+                ' · '
+                +
+                r.alumno.matricula;
+
+
+            document
+            .getElementById(
+                'modalBody'
+            )
+            .innerHTML =
+
+            `
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>BAÑOS</h3>
+
+                    <strong>
+                        ${r.resumen.baño}
+                    </strong>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>ENFERMERÍA</h3>
+
+                    <strong>
+                        ${r.resumen.enfermeria}
+                    </strong>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>TOTAL</h3>
+
+                    <strong>
+                        ${r.resumen.total}
+                    </strong>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>MINUTOS</h3>
+
+                    <strong>
+                        ${r.resumen.minutos}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha</th>
+                            <th>Destino</th>
+                            <th>Salida</th>
+                            <th>Regreso</th>
+                            <th>Tiempo</th>
+                            <th>Responsable</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        ${
+                            r.salidas
+                            .slice()
+                            .reverse()
+                            .map(
+                                s => `
+
+                                <tr>
+
+                                    <td>
+                                        ${esc(s.Fecha)}
+                                    </td>
+
+                                    <td>
+                                        ${esc(s.Motivo)}
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            s['Hora salida']
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${
+                                            s['Hora regreso']
+                                            ?
+                                            esc(
+                                                s['Hora regreso']
+                                            )
+                                            :
+                                            '<span class="badge red">FUERA</span>'
+                                        }
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            s['Tiempo fuera']
+                                            ||
+                                            '-'
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            s['Responsable salida']
+                                        )}
+                                    </td>
+
+                                </tr>
+
+                                `
+                            )
+                            .join('')
+
+                            ||
+
+                            '<tr><td colspan="6">Sin salidas.</td></tr>'
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+            `;
+
+
+            document
+            .getElementById(
+                'modal'
+            )
+            .classList
+            .add(
+                'show'
+            );
+
+        }
+    );
+
+}
+
+
+function consultHistory(){
+
+    const m =
+        document
+        .getElementById(
+            'historyMatricula'
+        )
+        .value
+        .trim();
+
+
+    if(
+        m
+    ){
+
+        openHistory(
+            m
+        );
+
+    }
+
+}
+
+
+function closeModal(){
+
+    document
+    .getElementById(
+        'modal'
+    )
+    .classList
+    .remove(
+        'show'
+    );
+
+}
+
+
+/*******************************************************
+ * DASHBOARD
+ *******************************************************/
+
+function renderDashboard(){
+
+    const a =
+        datos.alumnos ||
+        [];
+
+
+    const as =
+        datos.asistencia ||
+        [];
+
+
+    const s =
+        datos.salidas ||
+        [];
+
+
+    document
+    .getElementById(
+        'totalStudents'
+    )
+    .textContent =
+    a.length;
+
+
+    document
+    .getElementById(
+        'presentCount'
+    )
+    .textContent =
+
+    as.filter(
+        r =>
+        r.Estado ===
+        'Presente'
+
+        ||
+
+        r.Estado ===
+        'PRUEBA'
+    )
+    .length;
+
+
+    document
+    .getElementById(
+        'lateCount'
+    )
+    .textContent =
+
+    as.filter(
+        r =>
+        r.Estado ===
+        'Retardo'
+    )
+    .length;
+
+
+    document
+    .getElementById(
+        'bathCount'
+    )
+    .textContent =
+
+    s.filter(r =>
+        esHoy(r.Fecha || r.FECHA) &&
+        !r['Hora regreso'] &&
+        String(r.Motivo || '').toUpperCase() === 'BAÑO'
+    ).length;
+
+
+    document
+    .getElementById(
+        'nurseCount'
+    )
+    .textContent =
+
+    s.filter(r =>
+        esHoy(r.Fecha || r.FECHA) &&
+        !r['Hora regreso'] &&
+        String(r.Motivo || '').toUpperCase() === 'ENFERMERÍA'
+    ).length;
+
+
+    document
+    .getElementById(
+        'alertCount'
+    )
+    .textContent =
+
+    a.filter(
+        x => {
+
+            const c =
+                countsFor(
+                    x.Matrícula
+                );
+
+
+            return (
+                c.bath >= 3
+                ||
+                c.nurse >= 4
+            );
+
+        }
+    )
+    .length;
+
+
+    const box =
+        document
+        .getElementById(
+            'groupDashboard'
+        );
+
+
+    box.innerHTML =
+        grupos
+        .map(
+            g => {
+
+                const aa =
+                    a.filter(
+                        x =>
+                        String(
+                            x.Grado
+                        ).charAt(0)
+                        +
+                        String(
+                            x.Grupo
+                        )
+                        ===
+                        g
+                    );
+
+
+                const p =
+                    as.filter(
+                        x =>
+                        String(
+                            x.Grado
+                        ).charAt(0)
+                        +
+                        String(
+                            x.Grupo
+                        )
+                        ===
+                        g
+
+                        &&
+
+                        (
+                            x.Estado ===
+                            'Presente'
+                            ||
+                            x.Estado ===
+                            'PRUEBA'
+                        )
+                    )
+                    .length;
+
+
+                const r =
+                    as.filter(
+                        x =>
+                        String(
+                            x.Grado
+                        ).charAt(0)
+                        +
+                        String(
+                            x.Grupo
+                        )
+                        ===
+                        g
+
+                        &&
+
+                        x.Estado ===
+                        'Retardo'
+                    )
+                    .length;
+
+
+                return `
+
+                <div class="group-card">
+
+                    <h2>
+                        ${groupName(g)}
+                    </h2>
+
+                    <div>
+                        👨‍🎓 Alumnos:
+                        <b>${aa.length}</b>
+                    </div>
+
+                    <div>
+                        🟢 Presentes:
+                        <b>${p}</b>
+                    </div>
+
+                    <div>
+                        🟡 Retardos:
+                        <b>${r}</b>
+                    </div>
+
+                    <div>
+                        🚻 Salidas:
+                        <b>
+                            ${
+                                s.filter(
+                                    x =>
+                                    String(
+                                        x.Grado
+                                    ).charAt(0)
+                                    +
+                                    String(
+                                        x.Grupo
+                                    )
+                                    ===
+                                    g
+                                ).length
+                            }
+                        </b>
+                    </div>
+
+                </div>
+
+                `;
+
+            }
+        )
+        .join('');
+
+
+}
+
+
+/*******************************************************
+ * GRUPOS
+ *******************************************************/
+
+function changeStudentGroup(
+    g
+){
+
+    grupoStudents =
+        g;
+
+
+    setupGroups(
+        'studentGroups',
+        grupoStudents,
+        changeStudentGroup
+    );
+
+
+    renderStudents();
+
+}
+
+
+function changeAttendanceGroup(
+    g
+){
+
+    grupoAttendance =
+        g;
+
+
+    setupGroups(
+        'attendanceGroups',
+        grupoAttendance,
+        changeAttendanceGroup
+    );
+
+
+    renderAttendance();
+
+}
+
+
+function changeExitGroup(
+    g
+){
+
+    grupoExits =
+        g;
+
+
+    setupGroups(
+        'exitGroups',
+        grupoExits,
+        changeExitGroup
+    );
+
+
+    renderExits();
+
+}
+
+
+function mostrarProgramacionApartado(apartado){
+    const asistencia = document.getElementById('programacionAsistencia');
+    const salidas = document.getElementById('programacionSalidas');
+    const btnA = document.getElementById('programacionAsistenciaBtn');
+    const btnS = document.getElementById('programacionSalidasBtn');
+
+    if(apartado === 'asistencia'){
+        asistencia.classList.remove('hidden');
+        salidas.classList.add('hidden');
+        btnA.classList.add('active');
+        btnS.classList.remove('active');
+        renderProgramacionAsistencia();
+    }else{
+        asistencia.classList.add('hidden');
+        salidas.classList.remove('hidden');
+        btnA.classList.remove('active');
+        btnS.classList.add('active');
+        renderProgramacionSalidas();
+    }
+}
+
+/*******************************************************
+ * RENDER TODO
+ *******************************************************/
+
+function inicializarFiltrosProgramacion(){
+    inicializarFiltrosMaterias();
+}
+
+let fechaListaActual = fechaLocalTexto();
+
+function limpiarVistaDelDia(){
+    /*
+     * Limpia SOLO la información que se muestra en pantalla.
+     * NO borra registros de Google Sheets.
+     */
+    const ids = [
+        'studentsTable',
+        'attendanceTable',
+        'materiaAsistenciaTable',
+        'materiaSalidasTable',
+        'groupAttendanceSummary',
+        'groupBathroomSummary'
+    ];
+
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if(el){
+            el.innerHTML = '';
+        }
+    });
+
+    const counters = [
+        'studentsShownCount',
+        'studentsBathCount',
+        'studentsNurseCount',
+        'studentsOutCount',
+        'presentCount',
+        'lateCount',
+        'bathCount',
+        'nurseCount',
+        'alertCount'
+    ];
+
+    counters.forEach(id => {
+        const el = document.getElementById(id);
+        if(el){
+            el.textContent = '0';
+        }
+    });
+
+    const cards = document.getElementById('groupSummaryCards');
+    if(cards){
+        cards.innerHTML = '';
+    }
+}
+
+function comprobarCambioDeDia(){
+    const nueva = fechaLocalTexto();
+
+    if(nueva !== fechaListaActual){
+        fechaListaActual = nueva;
+
+        /*
+         * Al comenzar un nuevo día:
+         * 1. Limpia la pantalla.
+         * 2. Actualiza la fecha.
+         * 3. Vuelve a cargar los datos del nuevo día.
+         */
+        limpiarVistaDelDia();
+        actualizarFechaLista();
+
+        if(typeof actualizarResumenGrupos === 'function'){
+            actualizarResumenGrupos();
+        }
+
+        cargarDatos();
+    }else{
+        actualizarFechaLista();
+    }
+}
+
+setInterval(comprobarCambioDeDia, 60000);
+
+
+/*******************************************************
+ * RESUMEN POR GRUPO
+ *******************************************************/
+
+function nombreGrupo(grupo){
+    return grupo;
+}
+
+function registrosAsistenciaHoyGrupo(grupo){
+    return (datos.asistencia || []).filter(r => {
+        const g =
+            String(r.Grado || '').charAt(0) +
+            String(r.Grupo || '');
+
+        const fecha = r.Fecha || r.FECHA || '';
+
+        return g === grupo && esHoy(fecha);
+    });
+}
+
+function alumnosGrupo(grupo){
+    return (datos.alumnos || []).filter(a => {
+        const g =
+            String(a.Grado || '').charAt(0) +
+            String(a.Grupo || '');
+
+        return g === grupo;
+    });
+}
+
+function salidasGrupoHoy(grupo){
+    return (datos.salidas || []).filter(r => {
+        const g =
+            String(r.Grado || '').charAt(0) +
+            String(r.Grupo || '');
+
+        const fecha = r.Fecha || r.FECHA || '';
+
+        return (
+            g === grupo &&
+            esHoy(fecha)
+        );
+    });
+}
+
+function obtenerEstadoAsistencia(r){
+    const estado = String(
+        r.Estado ||
+        r.ESTADO ||
+        ''
+    ).toUpperCase();
+
+    if(
+        estado.includes('RETARDO') ||
+        estado.includes('RETAR')
+    ){
+        return 'RETARDO';
+    }
+
+    if(
+        estado.includes('FALTA') ||
+        estado.includes('AUSENTE')
+    ){
+        return 'FALTA';
+    }
+
+    if(
+        estado.includes('PRESENTE') ||
+        estado.includes('PRUEBA')
+    ){
+        return 'PRESENTE';
+    }
+
+    return '';
+}
+
+function calcularResumenGrupo(grupo){
+    const alumnos = alumnosGrupo(grupo);
+    const registros = registrosAsistenciaHoyGrupo(grupo);
+    const salidas = salidasGrupoHoy(grupo);
+
+    let presentes = 0;
+    let retardos = 0;
+    let faltas = 0;
+
+    registros.forEach(r => {
+        const estado = obtenerEstadoAsistencia(r);
+
+        if(estado === 'PRESENTE'){
+            presentes++;
+        }else if(estado === 'RETARDO'){
+            retardos++;
+        }else if(estado === 'FALTA'){
+            faltas++;
+        }
+    });
+
+    /*
+     * Si existen registros pero no tienen Estado,
+     * no inventamos una clasificación.
+     */
+    const asistenciaContable =
+        presentes +
+        retardos +
+        faltas;
+
+    const porcentaje =
+        alumnos.length > 0
+        ? Math.round(
+            ((presentes + retardos) /
+            alumnos.length) * 100
+          )
+        : 0;
+
+    const salidasPorAlumno = {};
+
+    salidas.forEach(s => {
+        const matricula = String(
+            s['Matrícula'] ||
+            s.ID_ALUMNO ||
+            ''
+        );
+
+        if(!matricula) return;
+
+        salidasPorAlumno[matricula] =
+            (salidasPorAlumno[matricula] || 0) + 1;
+    });
+
+    let maxMatricula = '';
+    let maxSalidas = 0;
+
+    Object.keys(salidasPorAlumno).forEach(m => {
+        if(salidasPorAlumno[m] > maxSalidas){
+            maxSalidas = salidasPorAlumno[m];
+            maxMatricula = m;
+        }
+    });
+
+    const alumnoMax = alumnos.find(a =>
+        String(a.Matrícula || '') === maxMatricula
+    );
+
+    return {
+        alumnos: alumnos.length,
+        presentes,
+        retardos,
+        faltas,
+        porcentaje,
+        salidas: salidas.length,
+        promedio:
+            alumnos.length > 0
+            ? (salidas.length / alumnos.length).toFixed(1)
+            : '0.0',
+        alumnoMax:
+            alumnoMax
+            ? alumnoMax.Nombre
+            : '—',
+        maxSalidas
+    };
+}
+
+function actualizarResumenGrupos(){
+    const fecha = new Date().toLocaleDateString(
+        'es-MX',
+        {
+            weekday:'long',
+            day:'2-digit',
+            month:'long',
+            year:'numeric'
+        }
+    );
+
+    const fechaEl =
+        document.getElementById('summaryDate');
+
+    if(fechaEl){
+        fechaEl.textContent =
+            fecha.charAt(0).toUpperCase() +
+            fecha.slice(1);
+    }
+
+    const gruposResumen =
+        [
+            '1A',
+            '1B',
+            '2A',
+            '2B',
+            '3A',
+            '3B'
+        ];
+
+    const datosGrupos =
+        gruposResumen.map(g => ({
+            grupo:g,
+            ...calcularResumenGrupo(g)
+        }));
+
+    const cards =
+        document.getElementById(
+            'groupSummaryCards'
+        );
+
+    if(cards){
+        cards.innerHTML =
+            datosGrupos.map(d => `
+                <div class="group-summary-card">
+                    <div class="group-name">
+                        ${d.grupo}
+                    </div>
+
+                    <div class="group-number">
+                        ${d.porcentaje}%
+                    </div>
+
+                    <small>
+                        asistencia
+                    </small>
+
+                    <hr>
+
+                    <small>
+                        👥 ${d.alumnos} alumnos
+                        <br>
+                        🚻 ${d.salidas} salidas
+                    </small>
+                </div>
+            `).join('');
+    }
+
+    const asistencia =
+        document.getElementById(
+            'groupAttendanceSummary'
+        );
+
+    if(asistencia){
+        asistencia.innerHTML =
+            datosGrupos.map(d => `
+                <tr>
+                    <td>${d.grupo}</td>
+                    <td>${d.alumnos}</td>
+                    <td>${d.presentes}</td>
+                    <td>${d.retardos}</td>
+                    <td>${d.faltas}</td>
+                    <td>
+                        <b>${d.porcentaje}%</b>
+                    </td>
+                </tr>
+            `).join('');
+    }
+
+    const bathroom =
+        document.getElementById(
+            'groupBathroomSummary'
+        );
+
+    if(bathroom){
+        bathroom.innerHTML =
+            datosGrupos.map(d => `
+                <tr>
+                    <td>${d.grupo}</td>
+                    <td>${d.alumnos}</td>
+                    <td>${d.salidas}</td>
+                    <td>${d.promedio}</td>
+                    <td>
+                        ${
+                            d.alumnoMax === '—'
+                            ? '—'
+                            : `${esc(d.alumnoMax)}
+                               (${d.maxSalidas})`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+    }
+}
+
+function renderAll(){
+
+    inicializarFiltrosProgramacion();
+
+    setupGroups(
+        'studentGroups',
+        grupoStudents,
+        changeStudentGroup
+    );
+
+
+    setupGroups(
+        'attendanceGroups',
+        grupoAttendance,
+        changeAttendanceGroup
+    );
+
+
+    setupGroups(
+        'exitGroups',
+        grupoExits,
+        changeExitGroup
+    );
+
+
+    renderProgramacionGrupos();
+
+
+    renderStudents();
+
+    renderAttendance();
+
+    renderExits();
+
+    renderReaders();
+
+    renderBarcodes();
+
+    renderDashboard();
+
+    renderProgramacion();
+
+}
+
 </script>
-</body></html>
+
+</body>
+</html>
